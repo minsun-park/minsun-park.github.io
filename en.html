@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Minsun Park - Data Scientist Resume</title>
+<title>Minsun Park - Resume</title>
 <meta name="description" content="Minsun Park, a data scientist specializing in recommendation, ranking, experimentation, and production ML systems.">
 <style>
   @page { size: letter; margin: 9mm 11mm; }
@@ -63,6 +63,11 @@
   @media print {
     .no-print { display: none !important; }
   }
+
+  .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .sub { font-weight: 700; margin: 6px 0 1px; }
+  .lbl { font-weight: 700; }
+  p { margin: 0 0 4px; }
 </style>
 </head>
 <body>
@@ -79,115 +84,149 @@
   <a href="https://github.com/minsun-park">github.com/minsun-park</a> &nbsp;·&nbsp;
   <a href="https://www.linkedin.com/in/%EB%AF%BC%EC%84%A0-%EB%B0%95-467333237/">LinkedIn</a>
 </div>
-<div class="headline">Data Scientist - Recommendation, Ranking, Experimentation &amp; ML Systems</div>
+<div class="headline">Data Science Lead - Recommendation, Advertising &amp; Experimentation</div>
 
 <h2>Summary</h2>
-<p class="summary">
-Data scientist with 5 years of experience building and improving recommendation, ranking, and ML systems
-through large-scale analysis, controlled experiments, and production ML. I investigate performance changes across data,
-models, exposure logic, and system behavior; turn ambiguous findings into testable hypotheses; and work with product and
-engineering partners to ship practical improvements. My work spans behavioral data design, retrieval and ranking,
-statistical validation, online experiments, and reliable ML pipelines.
+<p>
+Data scientist and team lead with 5+ years of experience turning ambiguous business problems into machine learning
+systems that ship and are measured in controlled experiments. I lead recommendation and personalization for a fashion
+commerce platform serving millions of users, covering problem framing, modeling, serving design, and online testing.
+I work closely with product, advertising, and engineering teams, and I am often the person who explains technical
+results to non-technical decision-makers with clear diagrams and examples. Fluent in Korean and English.
 </p>
 
 <h2>Experience</h2>
 
 <div class="job">
-  <div class="jobhead">
-    <div><span class="role">Data Scientist</span>, <span class="org">Kakao Style - AI Search &amp; Recommendation</span></div>
-    <div class="date">Sep 2024 - Present</div>
-  </div>
+  <div class="row"><div><span class="role">Kakao Style</span> - fashion commerce platform (Zigzag, Posty)</div><div class="date">Sep 2024 - Present</div></div>
+  <div class="row"><div><span class="role">Part Lead, Recommendation &amp; Personalization</span> (promoted) &nbsp;·&nbsp; Data Scientist</div><div class="date">Lead since Oct 2026</div></div>
+
+  <p class="sub">Home feed personalization - diagnosis, redesign, and two online tests</p>
   <ul>
-    <li>Designed and analyzed a <b>5-arm A/B test</b> for personalized recommendation blending; traced the missed target
-      across model, data, and serving behavior to exposure shuffling that discarded the computed rank. The resulting
-      dataset and API were adopted in the production personalized banner-ranking score.</li>
-    <li>Built the company's first store-level trait system (<b>23,000 stores x 70+ features</b>) and a similar-store
-      recommender combining inventory, best-seller, and thumbnail-mood embeddings; translated qualitative evaluation and error analysis
-      into ranking heuristics, shipped the system to search personalization, and <b>cut batch runtime 80%</b>.</li>
-    <li>Developed a user size prediction framework <b>serving millions of users daily</b>; evaluated three inference paths
-      on 10M+ purchase records, established a two-factor confidence policy, and increased recommendation coverage
-      from <b>82.6% to 92.1%</b> while maintaining approximately 91% top-3 accuracy.</li>
-    <li>Improved the efficiency and reliability of a production recommender by migrating SageMaker training to LightGCN
-      on MLflow, <b>reducing training time 74%</b> and <b>embedding API cost 67%</b>; diagnosed DAG OOM failures, validated
-      KServe serving, and integrated real-time Kafka attributes.</li>
+    <li>Found that most of the incumbent model's offline advantage came from clicks on its own exposure slots, and that
+      a quarter of users received no candidates. <b>Redefined the evaluation</b> around the two segments the incumbent
+      could not serve, which changed the modeling decision.</li>
+    <li>Designed a <b>two-tower retrieval model</b> with request-time user encoding, multi-interest user vectors, and a
+      hubness penalty, and defined the serving design on OpenSearch kNN within a 300 ms gateway budget.</li>
+    <li>First A/B test delivered a <b>double-digit CTR lift</b> in the personalized area, but reduced the number of
+      distinct items shown. Accepted the product owner's diversity requirement as a hard constraint and redesigned the
+      system (multi-source candidates, learned re-ranking, novelty bonus) so that <b>diversity exceeds the control while
+      every accuracy metric holds</b>; second online test in December 2026.</li>
+  </ul>
+
+  <p class="sub">Advertising recommendation - coverage, click prediction, and serving under a latency budget</p>
+  <ul>
+    <li>Raised ad-candidate coverage from <b>under half to over 90%</b> of viewed products by backfilling with
+      category-constrained embedding retrieval, with a statistically significant gain in hit rate.</li>
+    <li>Built a click-through-rate model that outperformed gradient-boosted and empirical-Bayes baselines on
+      user-grouped AUC; found that raw scores over-predicted and added <b>isotonic calibration with periodic
+      refitting</b> after showing that a one-day-old fit drifts.</li>
+    <li>Benchmarked serving options against the ad server's 100 ms budget (an order-of-magnitude gap between CPU and GPU
+      at ten thousand candidates) and chose the design on measured latency. <b>Agreed scope and interfaces with the
+      advertising engineering team</b> and phased the rollout into two A/B tests.</li>
+  </ul>
+
+  <p class="sub">Cross-functional task force - user-trait re-ranking for the home feed (four teams)</p>
+  <ul>
+    <li>Narrowed 18 candidate preference signals to 10, defined a three-layer weighting scheme, and
+      <b>designed and built a purchase-category de-boosting layer</b>: difference-in-differences estimates discretized
+      into four levels, served from a daily batch that fails loudly on empty output.</li>
+    <li>Designed a multi-arm test to isolate each layer's contribution, and built a live demo on production data so that
+      four teams could agree on weights from the same evidence. The de-boosting arm was selected as the winner:
+      <b>high-single-digit % lift in organic CTR and mid-teens % lift in revenue per user</b> (user-level Welch
+      t-test, p &lt; 0.05), with more distinct items clicked per user.</li>
+  </ul>
+
+  <p class="sub">LLM agent and knowledge base</p>
+  <ul>
+    <li>Built and run an <b>internal LLM agent for the recommendation system</b> (MVP, in Slack): structured how surfaces,
+      models, batch jobs, and tables relate into a knowledge base the agent can read, split work between lookup and
+      deep-reasoning sub-agents, restricted data access to read-only, and required real source links in every answer.</li>
+    <li>Codified recurring validation and operations procedures as shared agent skills for the team, and lead the
+      recommendation part of an <b>AI-readiness effort</b> documenting data, schemas, and conventions so agents can find
+      the right table and write a correct query.</li>
+  </ul>
+
+  <p class="sub">Real-time alerting for recommendation serving - surface-level detection, readable alerts, prevention</p>
+  <ul>
+    <li>After an incident where model metrics and output checks were all green while a surface's performance collapsed,
+      moved monitoring from the model to the <b>surface and recommendation source</b>: hourly CTR per source, with a
+      source's own CTR change separated from a change in source mix to classify the cause first.</li>
+    <li>Set thresholds by <b>replaying past incidents</b> against a robust baseline (same hour over four weeks); dropped
+      the usual Poisson assumption after showing it over-alerts. Sharp drops alert within one hour and gradual ones
+      after two consecutive hours, removing overnight false alarms while still catching every real incident.</li>
+    <li>Made alerts readable (a per-surface status board, charts, on-call mention only when action is needed) and added
+      <b>prevention</b>: early warning for expiring serving keys, serving-freshness checks, and immediate alerts on a
+      failed output check.</li>
+  </ul>
+
+  <p class="sub">Operations, MLOps collaboration, and leadership</p>
+  <ul>
+    <li>Recovered a serving incident where batches succeeded but outputs never reached production, then introduced
+      automated old-versus-new output checks and a daily model-quality report adopted by the team.</li>
+    <li>Wrote the <b>serving contract</b> (endpoint, gateway, display integration) agreed with MLOps and backend teams,
+      proposed real-time inputs and concurrency sizing with evidence, and introduced a pre-launch check that every
+      dependency is live in production, verified from logs.</li>
+    <li>Migrated the production recommender from SageMaker to LightGCN on MLflow, <b>cutting training time 74% and
+      embedding API cost 67%</b>; wrote a 44-page MLOps operating architecture design; lead the part's roadmap and
+      2027 objectives, defined on incremental revenue.</li>
+  </ul>
+
+  <p class="sub">Earlier work as Data Scientist</p>
+  <ul>
+    <li>Built a size prediction framework on 10M+ purchase records (coverage <b>82.6% to 92.1%</b>, success redefined
+      as "is the purchased option in the top 3?"), the company's first store-level feature layer (23,000 stores x 70+
+      features), and traced a missed 5-arm A/B target to exposure shuffling rather than the model.</li>
   </ul>
 </div>
 
 <div class="job">
-  <div class="jobhead">
-    <div><span class="role">Data Scientist</span>, <span class="org">Kolon Industries FnC</span></div>
-    <div class="date">Sep 2021 - Sep 2024</div>
-  </div>
+  <div class="row"><div><span class="role">Data Scientist</span>, Kolon Industries FnC - fashion retail group (online and offline brands)</div><div class="date">Sep 2021 - Sep 2024</div></div>
   <ul>
-    <li>Built <b>CTR-prediction-based personalized recommendations</b> with topic-modeling re-ranking and behavioral
-      features for commerce surfaces; partnered with business teams to translate engagement patterns into targeting and
-      merchandising decisions.</li>
-    <li>Developed product-to-query retrieval models (BERT, DPR, ColBERT) for advertising keyword extraction and a
-      related-search recommender whose launch reduced search-page bounce rate from <b>10.9% to 5.4%</b>.</li>
-    <li>Built demand-forecasting models that halved reorder lead time (<b>8 to 4 weeks</b>) and an SKU optimization model
-      deployed company-wide (<b>16% fewer SKUs</b>); communicated trade-offs and recommendations to operational stakeholders
-      and received an internal excellence award.</li>
+    <li>Built demand-forecasting models that halved reorder lead time (8 to 4 weeks) and an SKU optimization model
+      deployed company-wide (<b>16% fewer SKUs</b>, company-wide Man of Kolon Award); migrated the enterprise data warehouse to
+      <b>BigQuery on Google Cloud</b>.</li>
+    <li>Built churn, cart, and purchase-propensity models to identify high-value customers for CRM, banner, and ad
+      targeting, and worked with marketing teams to turn the scores into campaign decisions.</li>
+    <li>Developed CTR-prediction-based product recommendations and a related-search recommender whose launch reduced
+      search-page bounce rate from <b>10.9% to 5.4%</b>; built product-to-query retrieval models (BERT, DPR, ColBERT)
+      for advertising keyword extraction.</li>
+
   </ul>
 </div>
 
 <div class="job">
-  <div class="jobhead">
-    <div><span class="role">Statistical Analyst Intern</span>, <span class="org">Bank of Korea</span></div>
-    <div class="date">Feb 2019 - Sep 2019</div>
-  </div>
-  <ul>
-    <li>Validated national balance-of-payments statistics (900+ line items) in SAS and R, identifying misreported
-      transactions whose corrections were incorporated into official statistics.</li>
-  </ul>
+  <div class="row"><div><span class="role">Statistical Analyst Intern</span>, Bank of Korea - validated balance-of-payments statistics; corrections entered official figures</div><div class="date">Feb 2019 - Sep 2019</div></div>
 </div>
 
-<div class="job">
-  <div class="jobhead">
-    <div><span class="role">Data Analyst Intern</span>, <span class="org">Early Adopter (advertising agency)</span></div>
-    <div class="date">Oct 2016 - Jan 2017</div>
-  </div>
-  <ul>
-    <li>Analyzed user behavior and conversion funnels and ran an ad-channel A/B test; findings informed the next year's
-      channel strategy, while a data-driven content proposal generated <b>1.34x</b> the prior month's views.</li>
-  </ul>
-</div>
+<h2>Research</h2>
+<ul>
+  <li><b>M. Park.</b> "Probing the Search Engine to Select Auxiliary HNSW Indexes for Filtered Vector Search."
+    Submitted to DASFAA 2027, Industry Track (sole author, under review).</li>
+  <li><b>M. Park</b>, H. Nam. "Evaluating Computation and Storage Costs of Auxiliary HNSW in Metadata-Filtered Search."
+    KIPS Annual Conference (ACK) 2026, oral presentation, Nov 2026.</li>
+  <li>The method measures the engine's actual filtered-search behavior to decide where an auxiliary index is worth
+    its storage, so it applies to any engine (Faiss and OpenSearch; product data and public benchmarks).</li>
+</ul>
 
 <h2>Education</h2>
-<div class="edu">
-  <div><b>M.S., Applied Artificial Intelligence</b> - Korea University (expected Feb 2027)</div>
-  <div class="date">Sep 2024 - Present</div>
-</div>
-<div class="edu">
-  <div><b>B.S., Applied Statistics</b> - Chung-Ang University</div>
-  <div class="date">Mar 2015 - Aug 2021</div>
-</div>
+<div class="row"><div><span class="lbl">Master of Engineering, Applied Artificial Intelligence</span> - Korea University (thesis submitted; expected Feb 2027)</div><div class="date">Sep 2024 - Present</div></div>
+<div class="row"><div><span class="lbl">B.S., Applied Statistics</span> - Chung-Ang University</div><div class="date">Mar 2015 - Aug 2021</div></div>
 
 <h2>Skills</h2>
 <div class="skills">
-  <p><span>Applied Science:</span> Experiment design, statistical validation, hypothesis-driven root-cause analysis,
-    recommendation &amp; ranking, forecasting, optimization, error analysis</p>
-  <p><span>Languages &amp; Data:</span> Python, SQL, PySpark, Spark, SAS, R</p>
-  <p><span>ML &amp; Systems:</span> PyTorch, TensorFlow, scikit-learn, MLflow, OpenSearch (kNN), Airflow, Databricks,
-    Kafka, Kubernetes (KServe)</p>
-  <p><span>Cloud:</span> GCP (BigQuery, GCS) · AWS (SageMaker, Bedrock, EMR, Athena, S3)</p>
-  <p><span>Languages:</span> Korean (native) · English (fluent) - TOEIC 960, TOEIC Speaking Lv.7</p>
+  <p><span>Applied science:</span> experiment design and A/B analysis, causal reasoning, recommendation and ranking,
+    click and conversion prediction, calibration, forecasting, optimization</p>
+  <p><span>Languages and data:</span> Python, SQL, PySpark, R, SAS</p>
+  <p><span>ML and systems:</span> PyTorch, LightGBM, scikit-learn, MLflow, Databricks, Airflow, OpenSearch (kNN), Kafka,
+    Kubernetes</p>
+  <p><span>LLM and agents:</span> agent design (sub-agents, tool integration, knowledge base), embedding models, AWS Bedrock AgentCore</p>
+  <p><span>Cloud:</span> AWS (SageMaker, Bedrock, EMR, Athena, S3) · Google Cloud (BigQuery, GCS)</p>
+  <p><span>Languages:</span> Korean (native) · English (fluent; TOEIC 960, TOEIC Speaking Level 7)</p>
 </div>
 
-<h2>Honors &amp; Awards</h2>
-<ul class="tight">
-  <li><b>1st Place, AWS AI Agent Workshop</b> (2026) - designed an agent that recommends sizes to reduce returns</li>
-  <li><b>Man of Kolon Award</b> (2024) - company-wide recognition for an SKU optimization model deployed to production</li>
-  <li><b>1st Place, SSAFY 6th Hackathon</b> (2021) - destination recommendation using public bike-share histories</li>
-</ul>
-
-<h2>Research &amp; Knowledge Sharing</h2>
-<ul class="tight">
-  <li>Thesis in progress: <b>filtered approximate nearest neighbor search over HNSW indexes</b>, analyzing the trade-off
-    between pre-filter path fragmentation and post-filter recall loss</li>
-  <li>Run a weekly research radar on recommendation, ranking, and NLP papers and translate relevant findings into
-    practical team recommendations</li>
-  <li>Proposed and seeded a team-wide practice of documenting AI failure patterns into shared engineering guidelines</li>
-</ul>
+<h2>Awards</h2>
+<p><b>1st place, AWS AI Agent Workshop</b> (2026) · <b>Man of Kolon Award</b> (2024) · <b>1st place, SSAFY Hackathon</b> (2021)</p>
 
 </body>
 </html>
