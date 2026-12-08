@@ -8,59 +8,172 @@
 <meta name="robots" content="noindex">
 <style>
   @page { size: A4; margin: 14mm 14mm 16mm; }
-  * { box-sizing: border-box; }
-  :root { color-scheme: light; }
-  html { background: #fff; }
-  body {
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 10.8pt; line-height: 1.58; letter-spacing: .006em; color: #111;
-    max-width: 920px; margin: 0 auto; padding: 42px 32px 80px; background: #fff;
-    -webkit-print-color-adjust: exact; print-color-adjust: exact;
-  }
-  h1 { font-size: 20pt; margin: 0 0 4px; letter-spacing: .15px; }
-  .contact { font-size: 9.6pt; color: #333; margin-bottom: 10px; }
-  a { color: #111; }
-  .headline { font-weight: 700; margin-bottom: 18px; }
-  h2 {
-    font-size: 10.4pt; text-transform: uppercase; letter-spacing: .8px;
-    border-bottom: 1px solid #222; padding-bottom: 4px; margin: 46px 0 12px;
-  }
-  h3 { font-size: 11pt; margin: 24px 0 6px; }
-  p { margin: 0 0 10px; }
-  ul, ol { margin: 4px 0 12px; padding-left: 20px; }
-  li { margin-bottom: 5px; }
-  .lead { font-size: 11.2pt; }
-  .meta { color: #444; font-size: 9.8pt; margin: -4px 0 12px; }
-  .top-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
-  .action {
-    display: inline-flex; align-items: center; min-height: 34px;
-    border: 1px solid #c9c9c9; border-radius: 8px; padding: 6px 13px;
-    color: #111; background: #f7f7f7; text-decoration: none; font-size: 9.6pt; font-weight: 600;
-  }
-  .action:hover, .action:focus-visible { border-color: #555; background: #fff; }
-  .figure { margin: 14px 0 6px; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; break-inside: avoid; }
-  .figure img { display: block; width: 100%; height: auto; }
-  .caption { color: #444; font-size: 9.6pt; margin: 0 0 14px; }
-  .tablewrap { overflow-x: auto; margin: 8px 0 14px; }
-  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 10pt; }
-  th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid #ddd; }
-  th { border-bottom: 1px solid #222; font-size: 9.4pt; text-transform: uppercase; letter-spacing: .5px; }
-  td:first-child { font-weight: 700; }
-  .map td:first-child { width: 32%; }
-  .rubric td:first-child { white-space: nowrap; }
-  tr { break-inside: avoid; }
-  .result { border-left: 3px solid #222; padding: 2px 0 2px 14px; margin: 12px 0 14px; }
-  .limits { color: #333; }
-  .pubs li { margin-bottom: 7px; }
-  footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid #ddd; color: #555; font-size: 9.4pt; }
 
-  @media screen and (max-width: 640px) {
-    body { padding: 24px 16px 56px; font-size: 10.5pt; }
-    h1 { font-size: 18pt; }
-    .rubric td:first-child { white-space: normal; }
-    .action { flex: 1 1 auto; justify-content: center; text-align: center; }
+  /* ---------- screen: same design language as the home page ---------- */
+  @media screen {
+    :root {
+      --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0;
+      --accent: #2563eb; --chip: #f6f8fa; --etc-bg: #f6f8fa;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #3d444d;
+      --accent: #4493f8; --chip: #161b22; --etc-bg: #161b22;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #3d444d;
+        --accent: #4493f8; --chip: #161b22; --etc-bg: #161b22;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+                   "Segoe UI", Roboto, sans-serif;
+      font-size: 14px; line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      transition: background .2s, color .2s;
+    }
+    .wrap { max-width: 768px; margin: 0 auto; padding: 48px 24px 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .print-only { display: none; }
+
+    /* header */
+    .top-btns { display: flex; gap: 8px; margin-bottom: 24px; }
+    .btn {
+      cursor: pointer; background: var(--chip); color: var(--fg);
+      border: 1px solid var(--line); border-radius: 8px;
+      padding: 6px 14px; font-size: .85rem; font-family: inherit;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    a.btn { text-decoration: none; display: inline-block; line-height: 1.4; }
+    a.btn:hover { text-decoration: none; }
+    header h1 { font-size: 1.25rem; margin: 0 0 2px; letter-spacing: -0.01em; }
+    .role { color: var(--muted); font-weight: 500; margin: 0 0 8px; font-size: .95rem; }
+    .contact-s { font-size: .8rem; color: var(--muted); margin: 0; }
+    .contact-s a { color: var(--muted); border-bottom: 1px solid var(--line); }
+    .contact-s a:hover { color: var(--accent); text-decoration: none; }
+
+    /* intro */
+    .lead { margin: 36px 0 0; }
+    .lead-line { display: block; font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 4px; }
+    .meta { color: var(--muted); font-size: .8rem; margin: 8px 0 0; }
+
+    /* sections */
+    h2 {
+      font-size: 1.125rem; letter-spacing: -0.01em; line-height: 1.45;
+      margin: 56px 0 22px; padding-top: 44px; border-top: 2px solid var(--accent);
+    }
+    h2 + .meta { margin: -16px 0 18px; }
+    h3 { font-size: 1rem; letter-spacing: -0.01em; margin: 30px 0 6px; }
+    h3 + .meta { margin: -2px 0 10px; }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 4px 0 14px; padding-left: 18px; color: var(--muted); font-size: .875rem; }
+    li { margin: 5px 0; }
+    ul li::marker { color: var(--line); }
+    li b { color: var(--fg); }
+
+    /* figures */
+    .figure {
+      margin: 16px 0 8px; border: 1px solid var(--line); border-radius: 8px;
+      overflow: hidden; background: #fff;
+    }
+    .figure img { display: block; width: 100%; height: auto; }
+    .caption { color: var(--muted); font-size: .8rem; margin: 0 0 16px; }
+
+    /* tables */
+    .tablewrap { overflow-x: auto; margin: 10px 0 16px; }
+    table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .855rem; }
+    th, td {
+      text-align: left; vertical-align: top; padding: 9px 14px 9px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    th {
+      color: var(--muted); font-size: .72rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .05em;
+    }
+    td { color: var(--muted); }
+    td:first-child { color: var(--fg); font-weight: 700; }
+    .map td:first-child { width: 32%; }
+    .rubric td:first-child { white-space: nowrap; }
+
+    /* callout, limits, publications */
+    .result {
+      border-left: 3px solid var(--accent); background: var(--chip);
+      padding: 12px 16px; margin: 12px 0 16px; border-radius: 0 8px 8px 0;
+    }
+    .result p:last-child { margin: 0; }
+    h3.limits { color: var(--fg); }
+    .pubs li { margin-bottom: 8px; }
+
+    /* gray band footer */
+    .etc-band { background: var(--etc-bg); border-top: 1px solid var(--line); margin-top: 72px; }
+    .etc-band .wrap { padding-top: 28px; padding-bottom: 44px; }
+    footer { color: var(--muted); font-size: .78rem; }
+
+    @media (min-width: 1100px) {
+      .figure { width: 1040px; margin-left: calc(50% - 520px); }
+    }
+    @media (max-width: 620px) {
+      .top-btns { flex-wrap: wrap; }
+      table { min-width: 0; }
+      .rubric td:first-child { white-space: normal; }
+      .map th { display: none; }
+      .map tr:has(th) { display: none; }
+      .map tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+      .map td { display: block; width: auto; padding: 0; border: 0; }
+      .map td:first-child { width: auto; margin-bottom: 2px; }
+    }
   }
+
+  /* ---------- print: the compact document layout used for the PDF ---------- */
   @media print {
+    * { box-sizing: border-box; }
+    :root { color-scheme: light; }
+    html { background: #fff; }
+    body {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 10.8pt; line-height: 1.58; letter-spacing: .006em; color: #111;
+      max-width: 920px; margin: 0 auto; padding: 42px 32px 80px; background: #fff;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    h1 { font-size: 20pt; margin: 0 0 4px; letter-spacing: .15px; }
+    .contact { font-size: 9.6pt; color: #333; margin-bottom: 10px; }
+    a { color: #111; }
+    .headline { font-weight: 700; margin-bottom: 18px; }
+    h2 {
+      font-size: 10.4pt; text-transform: uppercase; letter-spacing: .8px;
+      border-bottom: 1px solid #222; padding-bottom: 4px; margin: 46px 0 12px;
+    }
+    h3 { font-size: 11pt; margin: 24px 0 6px; }
+    p { margin: 0 0 10px; }
+    ul, ol { margin: 4px 0 12px; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    .lead { font-size: 11.2pt; }
+    .meta { color: #444; font-size: 9.8pt; margin: -4px 0 12px; }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+    .action {
+      display: inline-flex; align-items: center; min-height: 34px;
+      border: 1px solid #c9c9c9; border-radius: 8px; padding: 6px 13px;
+      color: #111; background: #f7f7f7; text-decoration: none; font-size: 9.6pt; font-weight: 600;
+    }
+    .action:hover, .action:focus-visible { border-color: #555; background: #fff; }
+    .figure { margin: 14px 0 6px; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; break-inside: avoid; }
+    .figure img { display: block; width: 100%; height: auto; }
+    .caption { color: #444; font-size: 9.6pt; margin: 0 0 14px; }
+    .tablewrap { overflow-x: auto; margin: 8px 0 14px; }
+    table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 10pt; }
+    th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid #ddd; }
+    th { border-bottom: 1px solid #222; font-size: 9.4pt; text-transform: uppercase; letter-spacing: .5px; }
+    td:first-child { font-weight: 700; }
+    .map td:first-child { width: 32%; }
+    .rubric td:first-child { white-space: nowrap; }
+    tr { break-inside: avoid; }
+    .result { border-left: 3px solid #222; padding: 2px 0 2px 14px; margin: 12px 0 14px; }
+    .limits { color: #333; }
+    .pubs li { margin-bottom: 7px; }
+    footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid #ddd; color: #555; font-size: 9.4pt; }
     .no-print { display: none !important; }
     body { padding: 0; max-width: none; font-size: 9.6pt; line-height: 1.5; }
     h2 { margin-top: 26px; break-after: avoid; }
@@ -68,24 +181,36 @@
     table { font-size: 9pt; min-width: 0; }
     .caption a { text-decoration: none; }
     .fig-compact img { width: 86%; margin: 0 auto; }
+    .screen-only { display: none !important; }
+    .wrap, .etc-band .wrap { padding: 0; max-width: none; margin: 0; }
+    .etc-band { background: none; border: 0; margin: 0; }
   }
 </style>
 </head>
 <body>
 
-<nav class="top-actions no-print" aria-label="Page actions">
-  <a class="action" href="../assets/Minsun_Park_Resume_AI_Systems.pdf" download="Minsun_Park_Resume.pdf">Resume (PDF)</a>
-  <a class="action" href="../assets/Minsun_Park_AI_Systems_Portfolio.pdf" download="Minsun_Park_AI_Systems_Portfolio.pdf">This page (PDF)</a>
-  <a class="action" href="https://github.com/minsun-park">GitHub</a>
-  <a class="action" href="https://www.linkedin.com/in/%EB%AF%BC%EC%84%A0-%EB%B0%95-467333237/">LinkedIn</a>
-</nav>
+<div class="wrap">
 
-<h1>Minsun Park</h1>
-<div class="contact">Seoul, South Korea &nbsp;·&nbsp; parkminsun0508@gmail.com &nbsp;·&nbsp; minsun-park.github.io/ai-systems</div>
-<div class="headline">Data Science Lead - Generative AI Systems, Retrieval &amp; Production ML</div>
+<div class="top-btns no-print">
+  <a class="btn" href="../assets/Minsun_Park_Resume_AI_Systems.pdf" download="Minsun_Park_Resume.pdf">Resume (PDF)</a>
+  <a class="btn" href="../assets/Minsun_Park_AI_Systems_Portfolio.pdf" download="Minsun_Park_AI_Systems_Portfolio.pdf">This page (PDF)</a>
+  <button class="btn" type="button" onclick="toggleTheme()">🌓 Theme</button>
+</div>
+
+<header>
+  <h1>Minsun Park</h1>
+  <p class="role screen-only">Data Science Lead · Generative AI Systems, Retrieval &amp; Production ML</p>
+  <p class="contact-s screen-only">
+    parkminsun0508@gmail.com ·
+    <a href="https://github.com/minsun-park">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/%EB%AF%BC%EC%84%A0-%EB%B0%95-467333237/">LinkedIn</a>
+  </p>
+  <div class="contact print-only">Seoul, South Korea &nbsp;·&nbsp; parkminsun0508@gmail.com &nbsp;·&nbsp; minsun-park.github.io/ai-systems</div>
+  <div class="headline print-only">Data Science Lead - Generative AI Systems, Retrieval &amp; Production ML</div>
+</header>
 
 <p class="lead">
-I build AI systems end to end and run them. This page covers an LLM agent I built with its own tools, guardrails, and
+<span class="lead-line">I build AI systems end to end and run them.</span> This page covers an LLM agent I built with its own tools, guardrails, and
 evaluation harness; my research on filtered vector search, the retrieval problem underneath enterprise RAG; and the
 retrieval models and monitoring I run in production for a consumer app.
 </p>
@@ -496,9 +621,30 @@ replay, diversity now exceeds the control while accuracy holds.
   <li><b>Speak in public.</b> I presented my research as an oral talk at a national conference in November 2026.</li>
 </ul>
 
-<footer>
-  Minsun Park &nbsp;·&nbsp; parkminsun0508@gmail.com
-</footer>
+</div><!-- /wrap -->
+
+<div class="etc-band">
+  <div class="wrap">
+    <footer>
+      Minsun Park &nbsp;·&nbsp; parkminsun0508@gmail.com
+    </footer>
+  </div>
+</div>
+
+<script>
+function toggleTheme() {
+  const r = document.documentElement;
+  const cur = r.getAttribute('data-theme') ||
+    (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  r.setAttribute('data-theme', next);
+  try { localStorage.setItem('theme', next); } catch (e) {}
+}
+try {
+  const saved = localStorage.getItem('theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+} catch (e) {}
+</script>
 
 </body>
 </html>
