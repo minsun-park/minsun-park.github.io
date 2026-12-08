@@ -67,6 +67,7 @@
     h3 { break-after: avoid; }
     table { font-size: 9pt; min-width: 0; }
     .caption a { text-decoration: none; }
+    .fig-compact img { width: 86%; margin: 0 auto; }
   }
 </style>
 </head>
@@ -119,9 +120,9 @@ Figures are rounded. Internal business metrics, screens, and names are left out 
   <tr><td>Operations: regression testing, monitoring, continuous improvement</td>
     <td>A feedback loop from user reactions and a five-layer monitoring stack for model serving
       (<a href="#operations">section 3</a>).</td></tr>
-  <tr><td>Embeddings, model training and tuning</td>
+  <tr><td>Embeddings, fine-tuning, model training</td>
     <td>Two-tower embedding models trained on top of pretrained embeddings and tuned under pre-set decision rules; a
-      click-prediction model with calibration; BERT-based dense retrievers (DPR, ColBERT)
+      click-prediction model with calibration; fine-tuned BERT-based dense retrievers (DPR, ColBERT)
       (<a href="#tuning">section 4</a>).</td></tr>
   <tr><td>System design and production deployment</td>
     <td>Request-time serving under a 300 ms budget, serving code I wrote, releases through CI with rollback
@@ -357,7 +358,7 @@ We had an incident where the model's offline metrics were normal and the output 
 surface's click-through rate collapsed for hours. Every check we had looked at the model. Nothing looked at what users
 were actually shown. I rebuilt monitoring as five layers along the serving pipeline.
 </p>
-<div class="figure">
+<div class="figure fig-compact">
   <a href="diagrams/serving-monitoring.html"><img src="diagrams/serving-monitoring.png" alt="Monitoring layers. A batch job's output passes an output gate before reaching the serving store and the app surfaces. Offline metrics, the gate, an hourly freshness check, and an anomaly job fed by hourly aggregation of exposure and click logs all report to the team channel."></a>
 </div>
 <p class="caption">Five checks along one serving pipeline, all reporting to the same channel.
@@ -432,7 +433,7 @@ seller advertising, and the seller-insight agent in section 1 all consume it.
     a half.</li>
 </ul>
 
-<h3 id="tuning">Model training and tuning</h3>
+<h3 id="tuning">Model training and fine-tuning</h3>
 <ul>
   <li><b>Two-tower embeddings on top of pretrained representations.</b> The item tower takes content features plus
     embeddings from a separately trained graph model, held fixed; the user tower is trained jointly and pools recent
@@ -446,7 +447,7 @@ seller advertising, and the seller-insight agent in section 1 all consume it.
   <li><b>Click prediction and calibration for ads.</b> I trained a click-prediction model that outperformed
     gradient-boosted and empirical-Bayes baselines, found that its raw scores over-predicted, and added isotonic
     calibration. A calibration fitted the day before had already drifted, so it is refitted on a schedule.</li>
-  <li><b>Earlier work.</b> BERT-based dense retrievers (DPR, ColBERT) for matching products to search queries.</li>
+  <li><b>Fine-tuning pretrained encoders.</b> Earlier, I fine-tuned pretrained BERT into dense retrievers (DPR, ColBERT) that match products to search queries.</li>
 </ul>
 
 <h3>What changed the decision</h3>
