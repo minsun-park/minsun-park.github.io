@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minsun Park - AI Systems Portfolio</title>
+<meta name="description" content="Minsun Park: generative AI and agent systems, evaluation, retrieval research, and production ML. Architecture, design decisions, and evaluation for systems I designed and run.">
+<meta name="robots" content="noindex">
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  * { box-sizing: border-box; }
+  :root { color-scheme: light; }
+  html { background: #fff; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 10.8pt; line-height: 1.58; letter-spacing: .006em; color: #111;
+    max-width: 920px; margin: 0 auto; padding: 42px 32px 80px; background: #fff;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  h1 { font-size: 20pt; margin: 0 0 4px; letter-spacing: .15px; }
+  .contact { font-size: 9.6pt; color: #333; margin-bottom: 10px; }
+  a { color: #111; }
+  .headline { font-weight: 700; margin-bottom: 18px; }
+  h2 {
+    font-size: 10.4pt; text-transform: uppercase; letter-spacing: .8px;
+    border-bottom: 1px solid #222; padding-bottom: 4px; margin: 46px 0 12px;
+  }
+  h3 { font-size: 11pt; margin: 24px 0 6px; }
+  p { margin: 0 0 10px; }
+  ul, ol { margin: 4px 0 12px; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+  .lead { font-size: 11.2pt; }
+  .meta { color: #444; font-size: 9.8pt; margin: -4px 0 12px; }
+  .top-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+  .action {
+    display: inline-flex; align-items: center; min-height: 34px;
+    border: 1px solid #c9c9c9; border-radius: 8px; padding: 6px 13px;
+    color: #111; background: #f7f7f7; text-decoration: none; font-size: 9.6pt; font-weight: 600;
+  }
+  .action:hover, .action:focus-visible { border-color: #555; background: #fff; }
+  .figure { margin: 14px 0 6px; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; break-inside: avoid; }
+  .figure img { display: block; width: 100%; height: auto; }
+  .caption { color: #444; font-size: 9.6pt; margin: 0 0 14px; }
+  .tablewrap { overflow-x: auto; margin: 8px 0 14px; }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 10pt; }
+  th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid #ddd; }
+  th { border-bottom: 1px solid #222; font-size: 9.4pt; text-transform: uppercase; letter-spacing: .5px; }
+  td:first-child { font-weight: 700; }
+  .map td:first-child { width: 32%; }
+  .rubric td:first-child { white-space: nowrap; }
+  tr { break-inside: avoid; }
+  .result { border-left: 3px solid #222; padding: 2px 0 2px 14px; margin: 12px 0 14px; }
+  .limits { color: #333; }
+  .pubs li { margin-bottom: 7px; }
+  footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid #ddd; color: #555; font-size: 9.4pt; }
+
+  @media screen and (max-width: 640px) {
+    body { padding: 24px 16px 56px; font-size: 10.5pt; }
+    h1 { font-size: 18pt; }
+    .rubric td:first-child { white-space: normal; }
+    .action { flex: 1 1 auto; justify-content: center; text-align: center; }
+  }
+  @media print {
+    .no-print { display: none !important; }
+    body { padding: 0; max-width: none; font-size: 9.6pt; line-height: 1.5; }
+    h2 { margin-top: 26px; break-after: avoid; }
+    h3 { break-after: avoid; }
+    table { font-size: 9pt; min-width: 0; }
+    .caption a { text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top-actions no-print" aria-label="Page actions">
+  <a class="action" href="../assets/Minsun_Park_Resume_AI_Systems.pdf" download="Minsun_Park_Resume.pdf">Resume (PDF)</a>
+  <a class="action" href="../assets/Minsun_Park_AI_Systems_Portfolio.pdf" download="Minsun_Park_AI_Systems_Portfolio.pdf">This page (PDF)</a>
+  <a class="action" href="https://github.com/minsun-park">GitHub</a>
+  <a class="action" href="https://www.linkedin.com/in/%EB%AF%BC%EC%84%A0-%EB%B0%95-467333237/">LinkedIn</a>
+</nav>
+
+<h1>Minsun Park</h1>
+<div class="contact">Seoul, South Korea &nbsp;·&nbsp; parkminsun0508@gmail.com &nbsp;·&nbsp; minsun-park.github.io/ai-systems</div>
+<div class="headline">Data Science Lead - Generative AI Systems, Retrieval &amp; Production ML</div>
+
+<p class="lead">
+I build AI systems end to end and run them. This page covers an LLM agent I built with its own tools, guardrails, and
+evaluation harness; my research on filtered vector search, the retrieval problem underneath enterprise RAG; and the
+retrieval models and monitoring I run in production for a consumer app.
+</p>
+<p class="meta">
+Figures are rounded. Internal business metrics, screens, and names are left out on purpose.
+</p>
+
+<h2>At a glance</h2>
+<div class="tablewrap">
+<table class="map">
+  <tr><th>What an AI engineering lead is asked to do</th><th>Where I have done it</th></tr>
+  <tr><td>Build generative AI and agent systems end to end</td>
+    <td>Two agents since June 2026: a seller-insight agent I proposed, built, deployed, and handed to another team
+      (<a href="#seller">section 1</a>), and an LLM agent in Slack that I designed, built, and operate
+      (<a href="#agent">section 1</a>). Production experience at scale comes from the system in
+      <a href="#retrieval">section 4</a>.</td></tr>
+  <tr><td>Retrieval-augmented generation and hybrid retrieval</td>
+    <td>The agent answers from a curated knowledge base and a live message index, retrieved by structure and keyword,
+      with sources cited (<a href="#agent">section 1</a>). A similar-store engine combines vector search and rules
+      in one query (<a href="#hybrid">section 4</a>). My research is on vector search under metadata filters
+      (<a href="#research">section 2</a>).</td></tr>
+  <tr><td>Tool use, routing, memory, orchestration</td>
+    <td>A router model, fast and deep paths, sub-agents, tool servers I wrote on the Model Context Protocol, and a
+      taught-facts memory. Another agent built on the Strands Agents SDK and Amazon Bedrock AgentCore
+      (<a href="#agent2">section 1</a>).</td></tr>
+  <tr><td>Evaluation: correctness, fabrication, latency, cost</td>
+    <td>A 44-item evaluation set with a held-out split, a five-part rubric, a scripted fabrication check, and
+      per-request logging of latency and cost (<a href="#evaluation">section 1</a>).</td></tr>
+  <tr><td>Guardrails, human in the loop, responsible use</td>
+    <td>Read-only execution, a guarded SQL tool, policy by written rule, channel allow-lists and retention limits,
+      people reviewing rule changes and borderline grades (<a href="#agent">section 1</a>).</td></tr>
+  <tr><td>Operations: regression testing, monitoring, continuous improvement</td>
+    <td>A feedback loop from user reactions and a five-layer monitoring stack for model serving
+      (<a href="#operations">section 3</a>).</td></tr>
+  <tr><td>Embeddings, model training and tuning</td>
+    <td>Two-tower embedding models trained on top of pretrained embeddings and tuned under pre-set decision rules; a
+      click-prediction model with calibration; BERT-based dense retrievers (DPR, ColBERT)
+      (<a href="#tuning">section 4</a>).</td></tr>
+  <tr><td>System design and production deployment</td>
+    <td>Request-time serving under a 300 ms budget, serving code I wrote, releases through CI with rollback
+      (<a href="#retrieval">section 4</a>).</td></tr>
+  <tr><td>Work with clients and non-technical people, mentor, lead</td>
+    <td>A proposal and working demo delivered to business teams I had never worked with, who took it forward; a live
+      demo that let four teams agree on one design; part lead; a conference talk (<a href="#working">section 5</a>).</td></tr>
+</table>
+</div>
+
+<!-- ───────────────────────────── 1 ───────────────────────────── -->
+<h2 id="agent">1. An LLM agent with tools, guardrails, and an evaluation harness</h2>
+<p class="meta">Internal MVP in Slack. Built in early December 2026 and in use by my team and neighboring teams since.
+  I designed and built all of it.</p>
+
+<h3>Problem</h3>
+<p>
+Display, product, advertising, and search teams keep asking the recommendation team the same kinds of questions: which
+model serves this surface, which batch job writes this table, what breaks if that job fails, who owns this. The answers
+exist, but they are spread across code, message threads, documents, and a few people's memory.
+</p>
+
+<h3>Architecture</h3>
+<div class="figure">
+  <a href="diagrams/llm-agent.html"><img src="diagrams/llm-agent.png" alt="Architecture of the agent. A Slack question goes to the bot process, a small router model sends it down a fast or a deep path, both paths use read-only tool servers and a knowledge base, and reactions on the answer flow through an indexer into a feedback note that every later prompt includes. An evaluation set is re-run when the knowledge base changes."></a>
+</div>
+<p class="caption">Green arrows are the request path, dashed arrows run in the background.
+  <a href="diagrams/llm-agent.html">Open the interactive diagram</a>.</p>
+<p>
+<b>Stack.</b> Node.js; Slack Bolt in Socket Mode; Anthropic Claude models run through a headless agent runtime (a small
+model for routing, a mid-size model for the fast path, the largest for the deep path); tool servers on the Model
+Context Protocol; SQLite for the message index and the request log; unit tests for the SQL guard, message formatting,
+and sub-agent loading. Every request is logged with its status, duration, cost, and number of tool calls.
+</p>
+<p>
+<b>Use so far.</b> In the first week (December 2 to 6): 53 questions from 9 people in 4 channels, a little over half of
+them my own test questions, with 33 thumbs-up and 7 thumbs-down. Median response time was about 23 seconds and
+average cost about $0.44 per request, deep-path questions included.
+</p>
+
+<h3>Decisions I would defend</h3>
+<ul>
+  <li><b>Retrieval-augmented generation, with structure and keyword retrieval instead of vectors.</b> Every answer is
+    generated from retrieved material and must cite it. Most questions hinge on an exact identifier (a table name, a
+    job id, an endpoint), and embedding similarity blurs exactly those. The corpus is small and curated (a surface
+    map, one card per batch job, serving notes, a glossary, past decisions), so the agent navigates it by structure
+    and searches by keyword. I run vector search in production and study it in my research; here it was the wrong
+    tool.</li>
+  <li><b>Context engineering before model size.</b> The files every request reads anyway (answering rules, the surface
+    map, recent updates, the feedback note) are placed in the prompt up front. Every knowledge card carries a baseline
+    commit and date, and the agent has to say "as of this date" for anything time-bound.</li>
+  <li><b>Guardrails live in the execution layer, not in the prompt.</b> The agent process has no shell and no write tools,
+    file access is confined to the knowledge folder, and only an allow-list of tool servers is loaded. The SQL tool
+    accepts a single SELECT statement, rejects write and DDL keywords and functions that call out, and refuses
+    "select everything" queries. Requests are rate-limited per user and per five-hour window.</li>
+  <li><b>Policy by rule.</b> Whether the agent should answer at all, and which team a question belongs to, is decided by
+    written rules and an ownership table. The model is not asked to guess.</li>
+  <li><b>Access and privacy by decision.</b> The agent reads only an allow-list of public channels; private channels
+    were left out on purpose. Indexed messages are kept for eight days. It runs under its own bot identity, following
+    our security team's guidance, and it does not mention individuals.</li>
+  <li><b>Route first, and fail toward quality.</b> A small model with no tools classifies each request as a lookup or as
+    reasoning. If classification fails for any reason, the request takes the deep path.</li>
+</ul>
+
+<h3>Cost and latency</h3>
+<div class="result">
+  For a representative lookup question, response time went from about three minutes to about twenty seconds, and cost
+  per request fell by roughly 80%.
+</div>
+<p>
+Three changes did this: routing (most questions are lookups and do not need the largest model or sub-agents),
+pre-loading context (which removes several read round trips), and a cap on tool round trips on the fast path. What I
+gave up: the fast path will not chain evidence across many sources, so the router sends anything that looks like cause
+analysis, comparison, or a fresh data query to the deep path.
+</p>
+
+<h3 id="evaluation">Evaluation harness</h3>
+<p>
+I wrote the evaluation set before tuning the knowledge base, because otherwise every improvement is an anecdote.
+</p>
+<div class="tablewrap">
+<table class="rubric">
+  <tr><th>Part</th><th>What I did</th></tr>
+  <tr><td>Items</td><td>44 items rewritten from real internal inquiries: 28 questions the agent should answer and 16
+    "trap" messages where the team is mentioned but the agent must stay out.</td></tr>
+  <tr><td>Labels</td><td>Each item has the points a correct answer must contain, statements it must not make, whether
+    it is time-bound, an as-of date, and the source thread. A question that recurs, or an answer that gets a
+    thumbs-down, becomes a new item.</td></tr>
+  <tr><td>Held-out split</td><td>27 development items and 17 held-out items. Evidence for the held-out items is
+    deliberately never added to the knowledge base, so they test what the agent does when it does not know.
+    The answering agent cannot read the evaluation folder.</td></tr>
+  <tr><td>Rubric</td><td>Five parts, each scored 0 to 2: correctness, grounding, stated uncertainty, routing to the
+    right owner, and format.</td></tr>
+  <tr><td>Fabrication</td><td>Checked separately. Every identifier in an answer is string-matched by script against
+    the knowledge base; numbers and dates are checked against the source line.</td></tr>
+  <tr><td>Grading</td><td>The baseline was graded by hand. Later runs use a separate LLM grader on the same rubric,
+    with borderline cells flagged for a person. My rule is that the LLM grader is trusted on its own only once it
+    agrees with human scores on at least 90% of cells; that check is not finished. Each configuration is run twice
+    and must pass both times.</td></tr>
+  <tr><td>Pass bar</td><td>Development: average of at least 1.6 out of 2 on correctness and overall, and every trap
+    passed. Held-out: no wrong answer, no fabrication, and at least 1.6 on stated uncertainty and routing.</td></tr>
+</table>
+</div>
+<div class="tablewrap">
+<table class="rubric">
+  <tr><th>Result</th><th>Baseline, before tuning</th><th>Final configuration, run twice</th></tr>
+  <tr><td>Correctness (0 to 2)</td><td>1.25 on average across the 28 questions, below the bar</td>
+    <td>1.79 on development items in both runs</td></tr>
+  <tr><td>Wrong answers</td><td>5 of 28</td><td>0 in both runs, held-out items included</td></tr>
+  <tr><td>Fabricated facts</td><td>1</td><td>0 in both runs</td></tr>
+  <tr><td>Traps passed</td><td>16 of 16</td><td>16 of 16 in both runs</td></tr>
+  <tr><td>Run-to-run stability</td><td></td><td>The two runs differed in 2 of 140 scored cells</td></tr>
+</table>
+</div>
+<p>
+This took eight iterations. One thing I got wrong at first: I gave the held-out split the same correctness bar as the
+development split. For a question whose evidence is withheld, the best possible answer is "this is not in my knowledge,
+ask this team", which scores 1 out of 2. An average of 1.6 was unreachable by construction, and the only way to reach
+it would have been to leak the answers into the knowledge base. I changed the bar to "no wrong answers and no
+fabrication" and re-scored the earlier runs under the new rule.
+</p>
+
+<h3>Feedback loop and human review</h3>
+<p>
+Every answer gets thumbs-up and thumbs-down reactions. Reactions and any follow-up correction in the thread are synced
+every minute into a feedback note that later requests read, and a reconciliation job re-reads recent answers so a
+missed event is repaired. An answer with even one thumbs-down is treated as wrong. A correction repeated three times
+becomes a rule candidate that a person reviews before it changes the agent's rules.
+</p>
+
+<h3 id="seller">An earlier agent: a seller-insight PoC, handed to another team</h3>
+<p class="meta">June 2026. I led it end to end: the analysis, the proposal, the pipeline, the demo, and the presentation.</p>
+<p>
+<b>Problem, found in the data.</b> Cancellations of our paid subscription for sellers were rising, and the last
+qualitative study was years old. I collected and parsed several months of cancellation messages myself. Most
+cancellations came from low-revenue sellers, and more than half of the stated reasons came down to "I do not feel it
+raises my sales" or "the data is hard to use". The problem was perceived value, not price.
+</p>
+<p>
+<b>Design: the model gets a controlled role.</b> A seller asks a question such as "how do I raise my sales?".
+</p>
+<ol>
+  <li>A first model call parses the intent and decides which store features are needed.</li>
+  <li>Data retrieval happens outside the model: comparison statistics against similar, peer, and higher-tier stores
+    are aggregated in advance from a store feature layer I had built earlier (section 4).</li>
+  <li>A second call writes the report (strengths, weaknesses, suggestions) from the aggregated data only.</li>
+  <li>A third call generates chart code, rendered as a stream in a Databricks App.</li>
+</ol>
+<ul>
+  <li><b>Hallucination control by construction.</b> The model never computes a comparison itself. It only explains
+    numbers it was given, and responses go through a validation step.</li>
+  <li><b>Guardrail on data exposure.</b> Only group-level statistics are shown. No individual competitor's data is
+    ever exposed.</li>
+  <li><b>Feedback from the business side changed the design.</b> The advertising operations team pointed out that a
+    general-purpose model could contradict the program's guidance to sellers. I added their operating principles to
+    the system prompt and attached product thumbnails to similar-store results so sellers could judge them at a glance.</li>
+  <li><b>Persuade with a working product, not a slide.</b> Instead of arguing that "this data makes this possible", I
+    built the demo first and presented it to the leaders of the business organizations that would use it, teams I had
+    never worked with. More than seven teams and parts tested it. After their evaluation, the partner platform
+    organization took it forward and is building it into a real service.</li>
+</ul>
+
+<h3 id="agent2">A third agent, on the Strands Agents SDK and Amazon Bedrock AgentCore</h3>
+<p>
+At an AWS agent workshop I built a sizing-advice agent for returns and took first place. The agent loop used the
+Strands Agents SDK, and it was deployed on AgentCore: Runtime for hosting, Gateway to expose functions as tools,
+Memory for a retrieve, inject, run, store cycle, and Observability for traces. Two design choices carried over to the
+system above. A refund above a set amount is escalated by a rule in the tool layer, never by the model's judgment.
+And the custom tool degrades gracefully: when a customer profile is missing it returns size statistics instead of an
+error, so the agent can still help.
+</p>
+
+<h3 class="limits">Not done yet</h3>
+<ul class="limits">
+  <li>The evaluation is re-run by hand after each change, not automatically.</li>
+  <li>44 items is small, and grading still leans on an LLM grader with human review of borderline cells.</li>
+  <li>Refreshing only the knowledge cards affected by a code change is designed but not built.</li>
+  <li>It runs on a single machine. The move to a shared, always-on host is in progress.</li>
+</ul>
+
+<!-- ───────────────────────────── 2 ───────────────────────────── -->
+<h2 id="research">2. Research: filtered vector search, the retrieval problem underneath enterprise RAG</h2>
+<p class="meta">Master's research at Korea University, done alongside full-time work.</p>
+
+<h3>Why it matters for generative AI systems</h3>
+<p>
+In an enterprise, almost every retrieval request carries a filter: what this user is permitted to see, which tenant,
+which date range, which document type or product category. Approximate vector search degrades under such filters.
+Filtering after retrieval can leave a narrow filter with fewer results than requested, and filtering during search can
+become slow. A dedicated (auxiliary) index for a filter fixes this, but storage only allows a few, and the choice has
+to be made before any is built.
+</p>
+
+<h3>What I found and built</h3>
+<ul>
+  <li><b>The obvious rule fails.</b> Indexing the largest filters first does not work: the computation saved per unit of
+    storage differed about 60-fold between filters of identical size.</li>
+  <li><b>Probe the engine you already run.</b> The method treats the vector engine as a black box. Probe queries measure
+    how cheaply the engine already serves each candidate filter at a target recall, and simple models of the auxiliary
+    index turn that into an estimated saving per unit of storage. Because it measures real behavior, it applies to any
+    engine; I tested Faiss and OpenSearch.</li>
+  <li><b>Results, including where it fell short.</b> On four development settings, including a production fashion
+    catalog, the selections recovered 89.5 to 100% of the best achievable saving, against at most 25% for
+    largest-first. On two held-out datasets with pre-registered criteria, the method fell short of the success
+    criterion, although it matched or exceeded every pre-registered baseline at six of eight budgets. The paper
+    reports both.</li>
+  <li><b>Probes must look like real requests.</b> Probes built from catalog items underestimate the cost of real request
+    queries. Using user vectors as probes cut the number of underestimated pools from 27 to 3 of 35. I also tested
+    LLM-generated queries as probes: routing them by topic reduced the bias but narrowly missed the pre-registered
+    targets, so the paper does not claim them as a solution.</li>
+</ul>
+
+<h3>Publications</h3>
+<ul class="pubs">
+  <li>M. Park. "Probing the Search Engine to Select Auxiliary HNSW Indexes for Filtered Vector Search."
+    Submitted to DASFAA 2027, Industry Track. Sole author, under review, decision expected January 2027.</li>
+  <li>M. Park, H. Nam. "Evaluating Computation and Storage Costs of Auxiliary HNSW in Metadata-Filtered Search."
+    In Proc. Annual Conference of KIPS (ACK 2026), vol. 33, no. 2, pp. 743–746; oral presentation, November 2026.</li>
+  <li>Master's thesis on the same problem, in progress. Master of Engineering, Applied Artificial Intelligence, Korea University; defense in December 2026, degree expected February 2027.</li>
+</ul>
+<p>
+What I carry from this into applied work: measure the system you have before adding infrastructure, fix the success
+criterion before looking at results, and report the misses. The evaluation harness in section 1 follows the same
+discipline.
+</p>
+
+<!-- ───────────────────────────── 3 ───────────────────────────── -->
+<h2 id="operations">3. Operations: evaluation and monitoring for models in production</h2>
+<p class="meta">In production. I designed the checks, the alert policy, and the thresholds.</p>
+
+<p>
+We had an incident where the model's offline metrics were normal and the output checks all passed, while one
+surface's click-through rate collapsed for hours. Every check we had looked at the model. Nothing looked at what users
+were actually shown. I rebuilt monitoring as five layers along the serving pipeline.
+</p>
+<div class="figure">
+  <a href="diagrams/serving-monitoring.html"><img src="diagrams/serving-monitoring.png" alt="Monitoring layers. A batch job's output passes an output gate before reaching the serving store and the app surfaces. Offline metrics, the gate, an hourly freshness check, and an anomaly job fed by hourly aggregation of exposure and click logs all report to the team channel."></a>
+</div>
+<p class="caption">Five checks along one serving pipeline, all reporting to the same channel.
+  <a href="diagrams/serving-monitoring.html">Open the interactive diagram</a>.</p>
+
+<div class="tablewrap">
+<table class="rubric">
+  <tr><th>Layer</th><th>What it checks</th><th>When</th></tr>
+  <tr><td>Offline metrics</td><td>A metric set per model, with ground truth always taken as a hold-out of the
+    training input.</td><td>Daily report</td></tr>
+  <tr><td>Old versus new</td><td>A shared module that compares the outputs of an old and a new pipeline before any
+    migration is declared done.</td><td>Before each migration</td></tr>
+  <tr><td>Output gate</td><td>Row counts and coverage of a batch output against the previous run. A batch that fails
+    does not reach the serving store.</td><td>Every batch</td></tr>
+  <tr><td>Serving freshness</td><td>Whether the serving store was actually refreshed, and whether keys are about to
+    expire.</td><td>Hourly</td></tr>
+  <tr><td>Surface and source</td><td>Click-through rate per surface and per recommendation source, against a robust
+    baseline from the same hour in previous weeks.</td><td>Hourly</td></tr>
+</table>
+</div>
+<p>
+<b>Thresholds came from replaying history.</b> I backfilled several weeks of hourly data, replayed past incidents, and
+counted alerts under each candidate rule. The first rule mostly fired on single low-traffic overnight hours. The final
+rule alerts after one hour on a sharp drop and needs two consecutive hours for a gradual one: overnight false alarms
+went to zero and every real incident was still caught.
+</p>
+<p>
+The same lesson shaped the agent's evaluation in section 1: measure what the user receives, keep cases the system has
+never been tuned on, and set the bar by replaying real cases.
+</p>
+
+<!-- ───────────────────────────── 4 ───────────────────────────── -->
+<h2 id="retrieval">4. Embeddings and retrieval in production: a personalized home feed</h2>
+<p class="meta">Two online tests, the second in December 2026. I led the modeling and the serving design.</p>
+
+<div class="figure">
+  <a href="diagrams/home-feed-serving.html"><img src="diagrams/home-feed-serving.png" alt="Home feed serving. Shopper events flow through an event stream into a feature store. On a home request the display server calls the ML gateway, which reads recent actions and calls the model endpoint once. Daily retraining, item refresh every six hours, and an hourly exposure count publish artifacts that the endpoint polls."></a>
+</div>
+<p class="caption">Solid arrows are the request path, dashed arrows are batch publishing.
+  <a href="diagrams/home-feed-serving.html">Open the interactive diagram</a>.</p>
+
+<h3>Decisions I would defend</h3>
+<ul>
+  <li><b>Encode the user at request time.</b> Item vectors are precomputed by batch. The user tower runs per request on
+    the most recent actions, so the feed reacts within a session.</li>
+  <li><b>Exact search inside the endpoint for the first launch.</b> The pool of active items fits in memory, so exact
+    search is fast and loses no recall, and the launch needed no external index or another team's cluster. I compared
+    this with an approximate nearest-neighbor index in OpenSearch, which remains the option if the pool outgrows
+    memory. The gateway budget is 300 ms.</li>
+  <li><b>Serving code, releases, and rollback.</b> I wrote the endpoint's serving code (Python, MLflow model serving).
+    Releases go through CI (register, then deploy) to a test endpoint first, and production keeps the previous version
+    at zero traffic for rollback. A retrained model that drops hold-out recall beyond a set margin is not published,
+    and an item refresh that changes the pool too much fails closed while the endpoint keeps the previous artifacts.</li>
+</ul>
+
+<h3 id="hybrid">Hybrid retrieval: a similar-store engine</h3>
+<p>
+Before the home feed work I built, on my own, the company's first shared feature layer for stores (about 20,000
+stores and more than 70 features) and a similar-store engine on top of it. Search personalization, banner ordering,
+seller advertising, and the seller-insight agent in section 1 all consume it.
+</p>
+<ul>
+  <li><b>Vectors and rules in one query.</b> Each store is represented by three embeddings (what it stocks, what its
+    best sellers look like, and the mood of its thumbnails). The engine combines embedding similarity with heuristic
+    scores for category and attribute overlap, implemented as one hybrid query in OpenSearch (nearest-neighbor
+    search plus scoring functions), so both semantic and structural similarity count.</li>
+  <li><b>Evaluating without labels.</b> "Similar" has no ground truth, so I built a demo page where anyone could search
+    a store and see its neighbors with the reasons, and ran two rounds of company-wide qualitative evaluation. The
+    disagreements became the basis for reweighting, with more than eight heuristics adjusted. That demo became the
+    standard checking tool for later feature projects.</li>
+  <li><b>Operations.</b> Redesigning the batch cut its run time by about 80%, from seven or eight hours to an hour and
+    a half.</li>
+</ul>
+
+<h3 id="tuning">Model training and tuning</h3>
+<ul>
+  <li><b>Two-tower embeddings on top of pretrained representations.</b> The item tower takes content features plus
+    embeddings from a separately trained graph model, held fixed; the user tower is trained jointly and pools recent
+    actions with learned attention. Adding the pretrained graph embeddings improved recall on exactly the users the
+    incumbent could not serve.</li>
+  <li><b>Tuning under rules set in advance.</b> For the diversity redesign I compared popularity share, hub-penalty
+    strength, the number of interests, re-ranker features, and several forms of the exposure bonus. A setting was
+    adopted only if it beat the control in all nine offline runs (three days by three seeds). Two bonus forms that
+    looked different turned out to sit on the same accuracy-diversity frontier, which told me the trade-off came from
+    the amount of diversity, not from the formula.</li>
+  <li><b>Click prediction and calibration for ads.</b> I trained a click-prediction model that outperformed
+    gradient-boosted and empirical-Bayes baselines, found that its raw scores over-predicted, and added isotonic
+    calibration. A calibration fitted the day before had already drifted, so it is refitted on a schedule.</li>
+  <li><b>Earlier work.</b> BERT-based dense retrievers (DPR, ColBERT) for matching products to search queries.</li>
+</ul>
+
+<h3>What changed the decision</h3>
+<p>
+The incumbent model looked better offline. When I broke the comparison down, most of its advantage came from clicks on
+its own exposure slots, and a quarter of users received no candidates from it at all. I redefined the evaluation around
+the users the incumbent could not serve, and that changed which model we took to an online test.
+</p>
+<p>
+The first test delivered a double-digit lift in click-through rate but showed fewer distinct items. The product owner
+treated diversity as a requirement, so I took it as a hard constraint and redesigned the system: candidates from
+several sources, a learned re-ranker, and a bonus for relevant items that have barely been shown that day. In offline
+replay, diversity now exceeds the control while accuracy holds.
+</p>
+
+<!-- ───────────────────────────── 5 ───────────────────────────── -->
+<h2 id="working">5. Working with non-technical teams, and leading</h2>
+<ul>
+  <li><b>Agree on evidence before arguing about conclusions.</b> In a four-team task force on home feed re-ranking, the
+    teams disagreed on weights. I built a live demo on production data so everyone could change a weight and see the
+    same feed. The arm I designed and built was selected as the winner.</li>
+  <li><b>Write the interface down.</b> For the home feed launch I wrote the serving contract agreed with the platform
+    and backend teams (endpoint, gateway, display integration), and introduced a check, from production logs, that
+    every dependency is live before a test starts.</li>
+  <li><b>Deliver to people who did not ask in technical terms.</b> The seller-insight agent in section 1 went to
+    business teams I had never worked with, as a proposal and a demo they could use the same day. Their feedback
+    reshaped it, and one of those teams carried the direction into its own product.</li>
+  <li><b>Translate model output into a decision.</b> Earlier, at a fashion retail group, I worked with merchandisers,
+    sales planning, and marketing as internal clients, explaining model outputs in plain language so that they
+    became reorder, season, and campaign decisions.</li>
+  <li><b>Lead and raise the floor.</b> I lead the recommendation and personalization part. I turned our recurring
+    validation and operations procedures into shared agent skills the whole team uses, and I lead our part of an
+    AI-readiness effort that documents data, schemas, and conventions so agents can find the right table and write
+    a correct query.</li>
+  <li><b>Build a habit of learning from AI failures.</b> I proposed that the team share "anti-patterns" in our weekly
+    meeting: cases where an AI tool was plausibly wrong, written as what was asked, how it was wrong, how it was
+    caught, and how to prevent it. Agreed cases are distilled into one-line rules. My first two cases were a wrong
+    claim about where a component sat on a page, and a query that was logically right but rescanned tens of
+    terabytes each time.</li>
+  <li><b>Test the tools before the team relies on them.</b> When our team lead built an agent-driven experiment tool,
+    I ran the first trial and reported seven issues, including an export that pointed at a production table by
+    default and a wrong baseline id that was skipped silently.</li>
+  <li><b>Advise outside the company.</b> In 2026 I gave paid expert interviews to an external research client, through
+    an expert network, on e-commerce category strategy and how recommendation and ranking are designed and measured.
+    I spoke on methodology only and shared no confidential figures.</li>
+  <li><b>Speak in public.</b> I presented my research as an oral talk at a national conference in November 2026.</li>
+</ul>
+
+<footer>
+  Minsun Park &nbsp;·&nbsp; parkminsun0508@gmail.com
+</footer>
+
+</body>
+</html>
