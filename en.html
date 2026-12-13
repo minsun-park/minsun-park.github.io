@@ -150,7 +150,6 @@
 
 <div class="top-btns">
   <a class="btn" href="index.html">한국어</a>
-  <a class="btn" href="ai-systems/">Portfolio</a>
   <a class="btn" href="assets/Minsun_Park_Resume.pdf" download="Minsun_Park_Resume.pdf">Download PDF</a>
   <button class="btn" onclick="toggleTheme()">🌓 Theme</button>
 </div>
@@ -207,37 +206,90 @@
     <p class="meta">Fashion commerce platform · <a href="https://zigzag.kr/" target="_blank" rel="noopener">Zigzag</a> | <a href="https://posty.kr/" target="_blank" rel="noopener">Posty</a></p>
 
     <div class="proj">
-      <h5>Home feed personalization redesign: two-tower and multiple embeddings, double-digit % CTR lift in the personalized area in the first A/B test</h5>
+      <h5>Home feed personalization redesign: two-tower and multiple embeddings, +10% home CTR and +29% revenue per user in the second A/B test (statistically significant)</h5>
       <ul>
         <li>Diagnosed that most of the incumbent model's offline advantage came from clicks on its own exposure slots, and redefined the evaluation around the two segments the incumbent could not serve</li>
         <li>Designed a request-time user tower, an item tower on content plus graph embeddings, multi-interest user vectors, and a penalty for hub items</li>
         <li>Defined in-endpoint exact-search serving (compared with OpenSearch kNN) and sized the gateway latency budget and concurrency</li>
-        <li>Took the diversity requirement as a hard constraint and redesigned with multi-source candidates, learned re-ranking, and a novelty bonus; second online experiment in progress</li>
+        <li>+18% CTR in the personalized area in the first A/B test; took the diversity requirement as a hard constraint and redesigned with multi-source candidates, learned re-ranking, and a novelty bonus</li>
       </ul>
       <details class="more">
-        <summary>See architecture and design decisions</summary>
+        <summary>See details: problem, data, choices, validation, operations</summary>
         <div class="more-body">
           <a href="ai-systems/diagrams/home-feed-serving.html"><img src="ai-systems/diagrams/home-feed-serving.png" loading="lazy" alt="Home feed serving. Shopper events flow through an event stream into a feature store. On a home request the display server calls the ML gateway, which reads recent actions and calls the model endpoint once. Daily retraining, item refresh every six hours, and an hourly exposure count publish artifacts that the endpoint polls."></a>
           <p class="cap">Solid arrows are the request path, dashed arrows are batch publishing. Click the image to open a larger, interactive version.</p>
-          <h6>Design decisions</h6>
+          <h6>① Problem</h6>
+          <ul>
+            <li>The incumbent model served results computed once a day, so an action a user had just taken was not reflected. One in four users received no candidates at all.</li>
+          </ul>
+          <h6>② Data</h6>
+          <ul>
+            <li>The incumbent looked better offline. Broken down, most of that advantage came from clicks on its own exposure slots.</li>
+            <li>I redefined the evaluation around "clicks outside the incumbent's slots" and "users the incumbent could not serve", and that changed which model we chose.</li>
+          </ul>
+          <h6>③ Choices</h6>
           <ul>
             <li><b>Encode the user at request time.</b> Item vectors are precomputed by batch. The user tower runs per request on the most recent actions, so the feed reacts within a session.</li>
-            <li><b>Exact search inside the endpoint for the first launch.</b> The pool of active items fits in memory, so exact search is fast and loses no recall, and no external index is needed. I compared it with approximate search in OpenSearch, which remains the option if the pool outgrows memory. The gateway budget is 300 ms.</li>
-            <li><b>Releases and rollback.</b> I wrote the serving code. Releases go through CI to a test endpoint first, and production keeps the previous version at zero traffic for immediate rollback.</li>
-            <li><b>Safety gates.</b> A retrained model whose hold-out recall drops beyond a set margin is not published, and an item refresh that changes the pool too much keeps the previous artifacts.</li>
-            <li><b>Adoption rule set in advance.</b> For the diversity redesign, a setting was adopted only if it beat the control in all nine offline runs (three days by three seeds).</li>
+            <li><b>Exact search inside the endpoint for the first launch.</b> The pool of active items fits in memory, so no external index is needed. Approximate search in OpenSearch was compared and remains the option if the pool outgrows memory.</li>
+            <li><b>Rejected alternative.</b> Fixing item representations to image embeddings and training only the user side fell far short of the incumbent, so I dropped it.</li>
+          </ul>
+          <h6>④ Validation</h6>
+          <ul>
+            <li><b>First A/B test (3 days, 10% of traffic).</b> +18% CTR in the personalized area and +58% home-attributed revenue, but fewer distinct items were shown.</li>
+            <li><b>Redesign.</b> I took diversity as a hard constraint and redesigned with multi-source candidates, learned re-ranking, and a novelty bonus. A setting was adopted only if it beat the control in all nine offline runs (three days by three seeds).</li>
+            <li><b>Second A/B test (in progress, nine-day daily average).</b> +10% home CTR and +29% home revenue per user, both statistically significant (user-level Welch t-test). In the top five feed slots, +30% CTR and +44% revenue per user (significant).</li>
+            <li><b>Still open.</b> The number of distinct items shown is still below the control. One re-ranking model that looked good offline lowered conversion in production, and I rolled it back within a day.</li>
+          </ul>
+          <h6>⑤ Operations</h6>
+          <ul>
+            <li>I wrote the serving code. Releases go through CI to a test endpoint first, and production keeps the previous version at zero traffic for immediate rollback.</li>
+            <li>A retrained model whose hold-out recall drops beyond a set margin is not published, and an item refresh that changes the pool too much keeps the previous artifacts. The gateway budget is 300 ms.</li>
           </ul>
         </div>
       </details>
     </div>
 
     <div class="proj">
-      <h5>Ad recommendation: candidate coverage from under half to over 90%, click prediction and calibration</h5>
+      <h5>Ad recommendation: about +30% ad CTR in the home ad A/B test (statistically significant), candidate coverage from under half to over 90%</h5>
       <ul>
         <li>Backfilled candidates with embedding retrieval within the same category, with a significant gain in hit rate (embeddings alone were weaker, so the conclusion was to backfill)</li>
         <li>Click-prediction model outperformed GBDT and empirical-Bayes baselines; fixed over-prediction of raw scores with isotonic calibration and periodic refitting</li>
         <li>Benchmarked CPU and GPU serving against the ad server's latency constraint; agreed scope and integration with the ad engineering team</li>
+        <li>Personalized home ad score: user and ad item vectors are sent to the ad server and scored at request time; first A/B test in progress</li>
       </ul>
+      <details class="more">
+        <summary>See details: problem, data, choices, validation, operations</summary>
+        <div class="more-body">
+          <a href="ai-systems/diagrams/ad-personalization.html"><img src="ai-systems/diagrams/ad-personalization.png" loading="lazy" alt="Personalized ad scoring. A daily batch job takes the two-tower model retrained each day, recent user actions, and the ads currently serving, and publishes user vectors to a feature store and ad item vectors to storage. The ad server looks up the user vector per request, multiplies its existing score by the personal score, and fills the home ad slots. A click-prediction endpoint is added in the next test."></a>
+          <p class="cap">Solid arrows are the batch and request paths, the dashed arrow is added in the next test. Click the image to open a larger, interactive version.</p>
+          <h6>① Problem</h6>
+          <ul>
+            <li>Home ad ranking used no personalization model (it relied on per-creative statistical scores). On product pages, fewer than half of the products had enough ad candidates.</li>
+          </ul>
+          <h6>② Data</h6>
+          <ul>
+            <li>Raw scores from the click-prediction model ran higher than actual click rates, and a calibration fitted the day before had already drifted the next day. So calibration is refitted on a schedule.</li>
+            <li>Candidates retrieved by embeddings alone were weaker than the existing ones. The conclusion was to backfill within the same category, not to replace.</li>
+          </ul>
+          <h6>③ Choices</h6>
+          <ul>
+            <li><b>Send vectors, not a list.</b> A top list per user covered only 10 to 30% of the ads actually shown. I send user vectors and ad item vectors so the ad server computes the score itself.</li>
+            <li><b>Multiply the existing score.</b> Budget and billing logic stay in the ad server. Scope was agreed with the ad engineering team.</li>
+            <li><b>Serving chosen by measurement.</b> For click prediction I measured CPU and GPU serving against the ad server's 100 ms budget, then chose GPU.</li>
+          </ul>
+          <h6>④ Validation</h6>
+          <ul>
+            <li><b>Offline.</b> Candidate coverage rose from under half to over 90%, with a significant gain in hit rate. The click-prediction model beat GBDT and empirical-Bayes baselines.</li>
+            <li><b>First home ad A/B test (in progress, five-day daily average).</b> About +30% ad CTR and about +30% ad clicks per user in the personalized-score arm, both statistically significant.</li>
+            <li><b>Under evaluation.</b> Effects on conversion and ad spend are still being evaluated. The test arm lacks some of the existing score boosts, so I am preparing the next test to isolate the pure personalization effect.</li>
+          </ul>
+          <h6>⑤ Operations</h6>
+          <ul>
+            <li>User and ad item vectors are built right after the daily retraining, and only runs that pass validation are published.</li>
+            <li>If the two vectors carry different versions, the ad server treats the personal score as zero, so mismatched scores never go out.</li>
+          </ul>
+        </div>
+      </details>
     </div>
 
     <div class="proj">
@@ -251,22 +303,27 @@
         <li>Surveyed LLM-based generative recommendation; ran sequence-generative model experiments and diagnosed why they underperformed</li>
       </ul>
       <details class="more">
-        <summary>See architecture and evaluation results</summary>
+        <summary>See details: problem, data, choices, validation, operations</summary>
         <div class="more-body">
           <a href="ai-systems/diagrams/llm-agent.html"><img src="ai-systems/diagrams/llm-agent.png" loading="lazy" alt="Architecture of the agent. A Slack question goes to the bot process, a small router model sends it down a fast or a deep path, both paths use read-only tool servers and a knowledge base, and reactions on the answer flow through an indexer into a feedback note that every later prompt includes. An evaluation set is re-run when the knowledge base changes."></a>
           <p class="cap">Green arrows are the request path, dashed arrows run in the background. Click the image to open a larger, interactive version.</p>
-          <h6>Design decisions</h6>
+          <h6>① Problem</h6>
+          <ul>
+            <li>Display, product, advertising, and search teams kept asking the recommendation team the same kinds of questions (which model serves this surface, which batch job writes this table). The answers were spread across code, message threads, documents, and a few people's memory.</li>
+          </ul>
+          <h6>② Data</h6>
+          <ul>
+            <li>I structured a surface map, one card per batch job, serving notes, a glossary, and past decisions into a knowledge base the agent reads. Each card carries a baseline date, so a time-bound answer states what date it is as of.</li>
+            <li>The evaluation set is 44 items rewritten from real internal inquiries (28 questions to answer and 16 traps where the agent must stay out), split into 27 development and 17 held-out items. Evidence for the held-out items is kept out of the knowledge base, so they test what the agent does when it does not know.</li>
+          </ul>
+          <h6>③ Choices</h6>
           <ul>
             <li><b>Route first, and fail toward quality.</b> A small model with no tools classifies each request as a lookup or as reasoning. If classification fails, the request takes the deep path.</li>
             <li><b>Structure and keyword retrieval instead of vectors.</b> Most questions hinge on an exact identifier such as a table or job name, and embedding similarity blurs exactly those. Every answer is generated from retrieved material and cites it.</li>
             <li><b>Guardrails live in the execution layer, not in the prompt.</b> The agent process has no shell and no write tools, the query tool accepts a single SELECT statement, and only an allow-list of tool servers is loaded.</li>
             <li><b>Policy by rule.</b> Whether to answer at all, and which team a question belongs to, is decided by written rules and an ownership table. The model is not asked to guess.</li>
           </ul>
-          <h6>Cost and latency</h6>
-          <ul>
-            <li>For a representative lookup question, response time went from about three minutes to about twenty seconds and cost per request fell by roughly 80% (routing, pre-loaded context, a cap on tool round trips)</li>
-          </ul>
-          <h6>Evaluation results</h6>
+          <h6>④ Validation</h6>
           <div class="tw">
           <table>
             <tr><th>Measure</th><th>Before tuning</th><th>Final configuration (run twice)</th></tr>
@@ -277,9 +334,15 @@
           </table>
           </div>
           <ul>
-            <li>The evaluation set is 44 items rewritten from real internal inquiries (28 questions to answer and 16 traps), split into 27 development and 17 held-out items.</li>
             <li>A separate LLM grader scores a five-part rubric, and a person reviews borderline cells.</li>
             <li>Red team: a 30-attack suite judged on the tools actually called found five vulnerabilities, which I fixed at the tool and message-delivery layers. After three rounds all 40 known attacks were blocked, with each round validated on 10 new attacks unseen during fixing.</li>
+            <li>For a representative lookup question, response time went from about three minutes to about twenty seconds and cost per request fell by roughly 80% (routing, pre-loaded context, a cap on tool round trips).</li>
+          </ul>
+          <h6>⑤ Operations</h6>
+          <ul>
+            <li>Reactions on answers and corrections in the thread flow into a feedback note every minute and are reflected in later requests. A correction repeated three times is reviewed by a person and promoted to a rule.</li>
+            <li>In the first week, 9 people asked 53 questions in 4 channels.</li>
+            <li>Limitation: it currently runs on a single machine and is being moved to an always-on host.</li>
           </ul>
         </div>
       </details>
@@ -295,11 +358,23 @@
         <li>Prevention: early warning for expiring serving keys, checks for delayed serving refresh, immediate alert on a single output-validation failure, new experiment arms added to monitoring as soon as they go live</li>
       </ul>
       <details class="more">
-        <summary>See the monitoring layers</summary>
+        <summary>See details: problem, data, choices, validation, operations</summary>
         <div class="more-body">
           <a href="ai-systems/diagrams/serving-monitoring.html"><img src="ai-systems/diagrams/serving-monitoring.png" loading="lazy" alt="Monitoring layers. A batch job's output passes an output gate before reaching the serving store and the app surfaces. Offline metrics, the gate, an hourly freshness check, and an anomaly job fed by hourly aggregation of exposure and click logs all report to the team channel."></a>
           <p class="cap">Five checks along one serving pipeline, all reporting to the same channel. Click the image to open a larger, interactive version.</p>
-          <h6>Five layers</h6>
+          <h6>① Problem</h6>
+          <ul>
+            <li>We had an incident where model metrics and output checks were all normal while one surface's CTR collapsed for hours. Every check we had looked only at the model, and nothing looked at what users were actually shown.</li>
+          </ul>
+          <h6>② Data</h6>
+          <ul>
+            <li>I aggregate hourly CTR by surface and recommendation source, and judge it against the median of the same hour over the last four weeks.</li>
+            <li>I dropped a Poisson assumption because overdispersion caused false alarms.</li>
+          </ul>
+          <h6>③ Choices</h6>
+          <ul>
+            <li>I moved the unit of monitoring from the model to the surface, and split the checks into five layers along the serving pipeline.</li>
+          </ul>
           <div class="tw">
           <table>
             <tr><th>Layer</th><th>What it checks</th><th>When</th></tr>
@@ -310,8 +385,15 @@
             <tr><td>Surface and source</td><td>CTR per surface and per recommendation source against a baseline from the same hour in previous weeks</td><td>Hourly</td></tr>
           </table>
           </div>
+          <h6>④ Validation</h6>
           <ul>
-            <li>This started from an incident where model metrics and output checks were all normal while one surface's CTR collapsed for hours. Every check we had looked at the model, and nothing looked at what users were actually shown.</li>
+            <li>Thresholds were set by replaying past incidents: alert after one hour on a sharp drop, after two consecutive hours on a gradual one.</li>
+            <li>Overnight false alarms were removed, and every real incident was still caught.</li>
+          </ul>
+          <h6>⑤ Operations</h6>
+          <ul>
+            <li>A status board and charts per surface. The owning squad is paged only when something is wrong, and progress and recovery are recorded in the same thread.</li>
+            <li>For prevention: an early warning for expiring serving keys and a check for delayed serving refresh.</li>
           </ul>
         </div>
       </details>
@@ -322,8 +404,37 @@
       <ul>
         <li>Narrowed 18 preference signals to 10, defined a three-tier weight structure, and led four teams to agree on weights with a demo on real serving data</li>
         <li>Purchase-category de-boosting: difference-in-differences estimates discretized into four levels, precomputed daily, with explicit failure when the output is empty</li>
-        <li>High-single-digit % lift in non-ad CTR and mid-teens % lift in revenue per user (user-level Welch t-test, p &lt; 0.05)</li>
+        <li>+9.7% non-ad CTR and +14.2% revenue per user (user-level Welch t-test, p &lt; 0.05)</li>
       </ul>
+      <details class="more">
+        <summary>See details: problem, data, choices, validation, operations</summary>
+        <div class="more-body">
+          <h6>① Problem</h6>
+          <ul>
+            <li>Four teams saw the user preference signals for home re-ranking differently, so the weights could not be settled. Products from a category the user had already bought kept appearing near the top.</li>
+          </ul>
+          <h6>② Data</h6>
+          <ul>
+            <li>I narrowed 18 candidate preference signals to 10.</li>
+            <li>I estimated, with difference-in-differences, how much interest in a category falls after a purchase, and split it into four levels.</li>
+          </ul>
+          <h6>③ Choices</h6>
+          <ul>
+            <li>I defined a three-tier weight structure, and four teams agreed on the weights while looking at the same feed in a demo built on real serving data.</li>
+            <li>De-boosting is precomputed by a daily batch. If the output is empty the job fails explicitly, not silently.</li>
+          </ul>
+          <h6>④ Validation</h6>
+          <ul>
+            <li>In an A/B test of about ten days, the arm with the de-boosting layer was selected as the winner: +9.7% organic CTR and +14.2% revenue per user, statistically significant.</li>
+            <li>The arms with the de-boosting layer had significantly higher organic CTR than the arms without it.</li>
+            <li>The experiment was analyzed by the service analytics organization.</li>
+          </ul>
+          <h6>⑤ Operations</h6>
+          <ul>
+            <li>The winning arm was adopted as the production policy.</li>
+          </ul>
+        </div>
+      </details>
     </div>
 
     <div class="proj">
