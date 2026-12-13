@@ -3,230 +3,627 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Minsun Park - Resume</title>
-<meta name="description" content="Minsun Park, a data scientist specializing in recommendation, ranking, experimentation, and production ML systems.">
+<title>Minsun Park | Data Scientist</title>
+<meta name="description" content="Minsun Park: data scientist who designs recommendation, search, and personalization models and LLM agents, and owns them through serving and online experiments.">
 <style>
-  @page { size: letter; margin: 9mm 11mm; }
+  :root {
+    --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0;
+    --accent: #2563eb; --chip: #f6f8fa; --etc-bg: #f6f8fa;
+    --kakao: #fee500; --kolon: #111111;
+  }
+  [data-theme="dark"] {
+    --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #3d444d;
+    --accent: #4493f8; --chip: #161b22; --etc-bg: #161b22;
+    --kolon: #e6edf3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #3d444d;
+      --accent: #4493f8; --chip: #161b22; --etc-bg: #161b22;
+      --kolon: #e6edf3;
+    }
+  }
   * { box-sizing: border-box; }
   body {
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 7.64pt; line-height: 1.32; letter-spacing: .006em; color: #111; margin: 0;
-    -webkit-print-color-adjust: exact;
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+                 "Segoe UI", Roboto, sans-serif;
+    font-size: 14px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    transition: background .2s, color .2s;
   }
-  h1 { font-size: 13.26pt; margin: 0 0 2px; letter-spacing: .15px; }
-  .contact { font-size: 6.86pt; color: #333; margin-bottom: 8px; letter-spacing: 0; }
-  .contact a { color: #111; text-decoration: none; }
-  .headline { font-weight: 700; font-size: 7.80pt; margin-bottom: 13px; letter-spacing: .01em; }
-  h2 {
-    font-size: 7.33pt; text-transform: uppercase; letter-spacing: .8px;
-    border-bottom: 1px solid #222; padding-bottom: 3px; margin: 20px 0 8px;
-  }
-  .summary { margin: 0 0 4px; }
-  .job { margin-bottom: 7px; }
-  .jobhead { display: flex; width: 100%; justify-content: space-between; align-items: baseline; margin-left: 0; padding-left: 0; }
-  .role { font-weight: 700; }
-  .org { font-weight: 400; }
-  .date { font-size: 6.86pt; color: #444; white-space: nowrap; padding-left: 10px; }
-  ul { margin: 3px 0 0; padding-left: 16px; }
-  li { margin-bottom: 2.5px; }
-  .tight li { margin-bottom: 1px; }
-  .skills p { margin: 0 0 5px; }
-  .skills span { font-weight: 700; }
-  .edu { display: flex; width: 100%; justify-content: space-between; align-items: baseline; margin: 0 0 5px; padding-left: 0; }
-  .top-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
-  .action {
-    display: inline-flex; align-items: center; min-height: 34px;
-    border: 1px solid #c9c9c9; border-radius: 8px; padding: 6px 13px;
-    color: #111; background: #f7f7f7; text-decoration: none;
-    font-size: 7.02pt; font-weight: 600; letter-spacing: 0;
-  }
-  .action:hover, .action:focus-visible { border-color: #555; background: #fff; }
+  .wrap { max-width: 768px; margin: 0 auto; padding: 48px 24px 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
 
-  @media screen {
-    :root { color-scheme: light; }
-    html { background: #fff; }
-    body { max-width: 900px; margin: 0 auto; padding: 42px 32px 80px; font-size: 10.8pt; line-height: 1.52; background: #fff; color: #111; }
+  /* ---------- header ---------- */
+  .top-btns { display: flex; gap: 8px; margin-bottom: 24px; }
+  .btn {
+    cursor: pointer; background: var(--chip); color: var(--fg);
+    border: 1px solid var(--line); border-radius: 8px;
+    padding: 6px 14px; font-size: .85rem; font-family: inherit;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  a.btn { text-decoration: none; display: inline-block; line-height: 1.4; }
+  a.btn:hover { text-decoration: none; }
+  @media (max-width: 620px) { .top-btns { flex-wrap: wrap; } }
+  header h1 { font-size: 1.25rem; margin: 0 0 2px; letter-spacing: -0.01em; }
+  .role { color: var(--muted); font-weight: 500; margin: 0 0 8px; font-size: .95rem; }
+  .contact { font-size: .8rem; color: var(--muted); }
+  .contact a { color: var(--muted); border-bottom: 1px solid var(--line); }
+  .contact a:hover { color: var(--accent); text-decoration: none; }
+
+  /* ---------- intro ---------- */
+  .intro { margin-top: 36px; }
+  .intro .para { margin-bottom: 22px; }
+  .intro .lead { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 4px; }
+  .intro p { margin: 0; color: var(--fg); }
+
+  /* ---------- section title ---------- */
+  h2.sec {
+    font-size: 1.125rem; letter-spacing: -0.01em; margin: 44px 0 22px;
   }
 
-  @media screen and (max-width: 640px) {
-    body { padding: 24px 18px 56px; font-size: 10.5pt; }
-    h1 { font-size: 20pt; }
-    .contact { line-height: 1.6; }
-    .headline { font-size: 10.5pt; line-height: 1.4; }
-    h2 { margin-top: 30px; }
-    .jobhead, .edu { display: block; }
-    .date { padding-left: 0; margin-top: 2px; }
-    .top-actions { gap: 7px; }
-    .action { flex: 1 1 auto; justify-content: center; text-align: center; }
+  /* ---------- divider ---------- */
+  hr.divider {
+    border: 0; border-top: 2px solid var(--accent);
+    margin: 56px 0 0; opacity: .8;
   }
+
+  /* ---------- experience ---------- */
+  .timeline { position: relative; }
+  .company { position: relative; margin-bottom: 44px; }
+  .company > h3 { font-size: 1rem; margin: 0; letter-spacing: -0.01em; }
+  .company.kakao > h3 { color: #e0b400; }
+  [data-theme="dark"] .company.kakao > h3 { color: var(--kakao); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .company.kakao > h3 { color: var(--kakao); }
+  }
+  .company.kolon > h3 { color: var(--kolon); }
+  .meta { color: var(--muted); font-size: .78rem; margin: 2px 0 0; }
+
+  .part { margin-top: 18px; }
+  .part h4 { font-size: .9rem; margin: 0; color: var(--fg); }
+  .part .period { color: var(--muted); font-weight: 400; font-size: .78rem; margin-left: 6px; }
+
+  .proj { margin-top: 13px; }
+  .proj h5 { font-size: .875rem; margin: 0 0 2px; font-weight: 700; }
+  .proj ul { margin: 2px 0 0; padding-left: 17px; color: var(--muted); font-size: .855rem; }
+  .proj li { margin: 2px 0; }
+  .proj li::marker { color: var(--line); }
+
+  /* ---------- etc (gray band) ---------- */
+  .etc-band { background: var(--etc-bg); border-top: 1px solid var(--line); margin-top: 72px; }
+  .etc-band .wrap { padding-top: 36px; padding-bottom: 64px; }
+  .etc-band h2 { font-size: 1.125rem; letter-spacing: -0.01em; margin: 30px 0 14px; }
+  .etc-band h2:first-child { margin-top: 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; flex-wrap: wrap; }
+  .row b { font-weight: 700; }
+  .row .period { color: var(--muted); font-size: .78rem; }
+  .row .sub { width: 100%; color: var(--muted); font-size: .82rem; }
+  .skill-lines p { margin: 7px 0; font-size: .875rem; }
+  footer { margin-top: 44px; color: var(--muted); font-size: .78rem; }
+
+  /* ---------- toggle: architecture and decisions ---------- */
+  details.more { margin: 6px 0 0 17px; }
+  details.more > summary {
+    cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px;
+    font-size: .8rem; color: var(--accent); padding: 2px 0; user-select: none;
+  }
+  details.more > summary::-webkit-details-marker { display: none; }
+  details.more > summary::before { content: "\25B8"; font-size: .7rem; transition: transform .15s; }
+  details.more[open] > summary::before { transform: rotate(90deg); }
+  details.more > summary:hover { text-decoration: underline; }
+  .more-body {
+    margin-top: 10px; padding: 14px 16px 12px; border: 1px solid var(--line);
+    border-radius: 10px; background: var(--chip); font-size: .84rem;
+  }
+  .more-body img {
+    display: block; width: 100%; height: auto; border: 1px solid var(--line);
+    border-radius: 8px; background: #fff;
+  }
+  .more-body .cap { color: var(--muted); font-size: .76rem; margin: 6px 0 4px; }
+  .more-body h6 { font-size: .82rem; margin: 14px 0 4px; color: var(--fg); }
+  .more-body ul { margin: 2px 0 0; padding-left: 17px; color: var(--fg); font-size: .84rem; }
+  .more-body li { margin: 3px 0; }
+  .more-body .tw { overflow-x: auto; }
+  .more-body table { width: 100%; border-collapse: collapse; font-size: .8rem; margin-top: 4px; }
+  .more-body th, .more-body td {
+    border-bottom: 1px solid var(--line); padding: 5px 10px 5px 0; text-align: left; vertical-align: top;
+  }
+  .more-body th { color: var(--muted); font-weight: 600; }
+  .more-body tr:last-child td { border-bottom: 0; }
 
   @media print {
-    .no-print { display: none !important; }
+    .top-btns { display: none; }
+    body { font-size: 11.5px; }
+    .wrap { padding: 0; max-width: 100%; }
+    h2.sec { margin-top: 28px; }
+    .company { margin-bottom: 28px; }
+    .etc-band { background: none; }
+    details.more { display: none; }
   }
-
-  .row { display: flex; justify-content: space-between; align-items: baseline; }
-  .sub { font-weight: 700; margin: 6px 0 1px; }
-  .lbl { font-weight: 700; }
-  p { margin: 0 0 4px; }
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<nav class="top-actions no-print" aria-label="Resume actions">
-  <a class="action" href="index.html">Korean</a>
-  <a class="action" href="assets/Minsun_Park_Resume.pdf" download="Minsun_Park_Resume.pdf">Save as PDF</a>
-</nav>
-
-<h1>Minsun Park</h1>
-<div class="contact">
-  Seoul, South Korea &nbsp;·&nbsp; parkminsun0508@gmail.com &nbsp;·&nbsp; +82 10-9163-3808 &nbsp;·&nbsp;
-  <a href="https://minsun-park.github.io">minsun-park.github.io</a> &nbsp;·&nbsp;
-  <a href="https://github.com/minsun-park">github.com/minsun-park</a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/irene-mspark/">LinkedIn</a>
-</div>
-<div class="headline">Data Science Lead - Recommendation, Advertising &amp; Experimentation</div>
-
-<h2>Summary</h2>
-<p>
-Data scientist and team lead with 5+ years of experience turning ambiguous business problems into machine learning
-systems that ship and are measured in controlled experiments. I lead recommendation and personalization for a fashion
-commerce platform serving millions of users, covering problem framing, modeling, serving design, and online testing.
-I work closely with product, advertising, and engineering teams, and I am often the person who explains technical
-results to non-technical decision-makers with clear diagrams and examples. Fluent in Korean and English.
-</p>
-
-<h2>Experience</h2>
-
-<div class="job">
-  <div class="row"><div><span class="role">Kakao Style</span> - fashion commerce platform (Zigzag, Posty)</div><div class="date">Sep 2024 - Present</div></div>
-  <div class="row"><div><span class="role">Part Lead, Recommendation &amp; Personalization</span> (promoted) &nbsp;·&nbsp; Data Scientist</div><div class="date">Lead since Oct 2026</div></div>
-
-  <p class="sub">Home feed personalization - diagnosis, redesign, and two online tests</p>
-  <ul>
-    <li>Found that most of the incumbent model's offline advantage came from clicks on its own exposure slots, and that
-      a quarter of users received no candidates. <b>Redefined the evaluation</b> around the two segments the incumbent
-      could not serve, which changed the modeling decision.</li>
-    <li>Designed a <b>two-tower retrieval model</b> with request-time user encoding, multi-interest user vectors, and a
-      hubness penalty, and defined the serving design on OpenSearch kNN within a 300 ms gateway budget.</li>
-    <li>First A/B test delivered a <b>double-digit CTR lift</b> in the personalized area, but reduced the number of
-      distinct items shown. Accepted the product owner's diversity requirement as a hard constraint and redesigned the
-      system (multi-source candidates, learned re-ranking, novelty bonus) so that <b>diversity exceeds the control while
-      every accuracy metric holds</b>; second online test in December 2026.</li>
-  </ul>
-
-  <p class="sub">Advertising recommendation - coverage, click prediction, and serving under a latency budget</p>
-  <ul>
-    <li>Raised ad-candidate coverage from <b>under half to over 90%</b> of viewed products by backfilling with
-      category-constrained embedding retrieval, with a statistically significant gain in hit rate.</li>
-    <li>Built a click-through-rate model that outperformed gradient-boosted and empirical-Bayes baselines on
-      user-grouped AUC; found that raw scores over-predicted and added <b>isotonic calibration with periodic
-      refitting</b> after showing that a one-day-old fit drifts.</li>
-    <li>Benchmarked serving options against the ad server's 100 ms budget (an order-of-magnitude gap between CPU and GPU
-      at ten thousand candidates) and chose the design on measured latency. <b>Agreed scope and interfaces with the
-      advertising engineering team</b> and phased the rollout into two A/B tests.</li>
-  </ul>
-
-  <p class="sub">Cross-functional task force - user-trait re-ranking for the home feed (four teams)</p>
-  <ul>
-    <li>Narrowed 18 candidate preference signals to 10, defined a three-layer weighting scheme, and
-      <b>designed and built a purchase-category de-boosting layer</b>: difference-in-differences estimates discretized
-      into four levels, served from a daily batch that fails loudly on empty output.</li>
-    <li>Designed a multi-arm test to isolate each layer's contribution, and built a live demo on production data so that
-      four teams could agree on weights from the same evidence. The de-boosting arm was selected as the winner:
-      <b>high-single-digit % lift in organic CTR and mid-teens % lift in revenue per user</b> (user-level Welch
-      t-test, p &lt; 0.05), with more distinct items clicked per user.</li>
-  </ul>
-
-  <p class="sub">LLM agent and knowledge base</p>
-  <ul>
-    <li>Built and run an <b>internal LLM agent for the recommendation system</b> (MVP, in Slack): structured how surfaces,
-      models, batch jobs, and tables relate into a knowledge base the agent can read, split work between lookup and
-      deep-reasoning sub-agents, restricted data access to read-only, and required real source links in every answer.</li>
-    <li>Codified recurring validation and operations procedures as shared agent skills for the team, and lead the
-      recommendation part of an <b>AI-readiness effort</b> documenting data, schemas, and conventions so agents can find
-      the right table and write a correct query.</li>
-  </ul>
-
-  <p class="sub">Real-time alerting for recommendation serving - surface-level detection, readable alerts, prevention</p>
-  <ul>
-    <li>After an incident where model metrics and output checks were all green while a surface's performance collapsed,
-      moved monitoring from the model to the <b>surface and recommendation source</b>: hourly CTR per source, with a
-      source's own CTR change separated from a change in source mix to classify the cause first.</li>
-    <li>Set thresholds by <b>replaying past incidents</b> against a robust baseline (same hour over four weeks); dropped
-      the usual Poisson assumption after showing it over-alerts. Sharp drops alert within one hour and gradual ones
-      after two consecutive hours, removing overnight false alarms while still catching every real incident.</li>
-    <li>Made alerts readable (a per-surface status board, charts, on-call mention only when action is needed) and added
-      <b>prevention</b>: early warning for expiring serving keys, serving-freshness checks, and immediate alerts on a
-      failed output check.</li>
-  </ul>
-
-  <p class="sub">Operations, MLOps collaboration, and leadership</p>
-  <ul>
-    <li>Recovered a serving incident where batches succeeded but outputs never reached production, then introduced
-      automated old-versus-new output checks and a daily model-quality report adopted by the team.</li>
-    <li>Wrote the <b>serving contract</b> (endpoint, gateway, display integration) agreed with MLOps and backend teams,
-      proposed real-time inputs and concurrency sizing with evidence, and introduced a pre-launch check that every
-      dependency is live in production, verified from logs.</li>
-    <li>Migrated the production recommender from SageMaker to LightGCN on MLflow, <b>cutting training time 74% and
-      embedding API cost 67%</b>; wrote a 44-page MLOps operating architecture design; lead the part's roadmap and
-      2027 objectives, defined on incremental revenue.</li>
-  </ul>
-
-  <p class="sub">Earlier work as Data Scientist</p>
-  <ul>
-    <li>Built a size prediction framework on 10M+ purchase records (coverage <b>82.6% to 92.1%</b>, success redefined
-      as "is the purchased option in the top 3?"), the company's first store-level feature layer (23,000 stores x 70+
-      features), and traced a missed 5-arm A/B target to exposure shuffling rather than the model.</li>
-  </ul>
+<div class="top-btns">
+  <a class="btn" href="index.html">한국어</a>
+  <a class="btn" href="assets/Minsun_Park_Resume.pdf" download="Minsun_Park_Resume.pdf">Download PDF</a>
+  <button class="btn" onclick="toggleTheme()">🌓 Theme</button>
 </div>
 
-<div class="job">
-  <div class="row"><div><span class="role">Data Scientist</span>, Kolon Industries FnC - fashion retail group (online and offline brands)</div><div class="date">Sep 2021 - Sep 2024</div></div>
-  <ul>
-    <li>Built demand-forecasting models that halved reorder lead time (8 to 4 weeks) and an SKU optimization model
-      deployed company-wide (<b>16% fewer SKUs</b>, company-wide Man of Kolon Award); migrated the enterprise data warehouse to
-      <b>BigQuery on Google Cloud</b>.</li>
-    <li>Built churn, cart, and purchase-propensity models to identify high-value customers for CRM, banner, and ad
-      targeting, and worked with marketing teams to turn the scores into campaign decisions.</li>
-    <li>Developed CTR-prediction-based product recommendations and a related-search recommender whose launch reduced
-      search-page bounce rate from <b>10.9% to 5.4%</b>; built product-to-query retrieval models (BERT, DPR, ColBERT)
-      for advertising keyword extraction.</li>
+<header>
+  <h1>Minsun Park</h1>
+  <p class="role">Data Scientist · Recommendation, Search, Personalization &amp; LLM Agents</p>
+  <p class="contact">
+    parkminsun0508@gmail.com ·
+    <a href="https://github.com/minsun-park">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/irene-mspark/">LinkedIn</a>
+  </p>
+</header>
 
-  </ul>
+<section class="intro">
+  <div class="para">
+    <p class="lead">I design the whole path a recommendation takes to reach the product.</p>
+    <p>My work connects data definition and exploratory analysis, model development, architecture that accounts for
+    index structure and real-time serving, online experiments, and operations. At Kakao Style I lead the
+    recommendation and personalization part. I redesigned home feed personalization with a two-tower model and
+    multiple embeddings and tested it in two online experiments, and I raised ad-candidate coverage from under half to
+    over 90%. In a four-team task force on display recommendation, the de-boosting layer I designed was selected as
+    the winner.</p>
+  </div>
+  <div class="para">
+    <p class="lead">I work on how to represent a user, and on how to let AI use that knowledge.</p>
+    <p>I have designed user vectors that reflect actions at request time, multi-interest vectors, and embedding-based
+    retrieval. The same interest led to LLM agents: I structured how the recommendation system's surfaces, models,
+    batch jobs, and tables relate, together with past decisions, into a knowledge base an agent can read, and I built
+    and run an internal agent on top of it. A seller-insight LLM agent PoC went on to hands-on testing by more than
+    seven teams.</p>
+  </div>
+  <div class="para">
+    <p class="lead">I consider my part done only when the problem cannot come back.</p>
+    <p>After an incident where model metrics were normal while a surface's performance collapsed, I built real-time
+    alerting that watches the surface instead of the model, and set its thresholds by replaying past incidents. I do
+    not let unsolved problems go. At work I kept running into recall collapsing the moment a filter was added to
+    vector search, so I made it my master's thesis topic and
+    <a href="https://github.com/minsun-park/filtered-ann-hnsw">ran the experiments myself</a>, which led to a talk at
+    a national conference and a submission to an international one.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<h2 class="sec">Work Experience</h2>
+
+<div class="timeline">
+
+  <!-- ================= Kakao Style ================= -->
+  <div class="company kakao">
+    <h3>Kakao Style</h3>
+    <p class="meta">Part Lead, Recommendation &amp; Personalization (Oct 2026 ~) · Data Scientist, AI Search &amp; Recommendation DS Team | Sep 2024 ~ Present</p>
+    <p class="meta">Fashion commerce platform · <a href="https://zigzag.kr/" target="_blank" rel="noopener">Zigzag</a> | <a href="https://posty.kr/" target="_blank" rel="noopener">Posty</a></p>
+
+    <div class="proj">
+      <h5>Home feed personalization redesign: two-tower and multiple embeddings, double-digit % CTR lift in the personalized area in the first A/B test</h5>
+      <ul>
+        <li>Diagnosed that most of the incumbent model's offline advantage came from clicks on its own exposure slots, and redefined the evaluation around the two segments the incumbent could not serve</li>
+        <li>Designed a request-time user tower, an item tower on content plus graph embeddings, multi-interest user vectors, and a penalty for hub items</li>
+        <li>Defined in-endpoint exact-search serving (compared with OpenSearch kNN) and sized the gateway latency budget and concurrency</li>
+        <li>Took the diversity requirement as a hard constraint and redesigned with multi-source candidates, learned re-ranking, and a novelty bonus; second online experiment in progress</li>
+      </ul>
+      <details class="more">
+        <summary>See architecture and design decisions</summary>
+        <div class="more-body">
+          <a href="ai-systems/diagrams/home-feed-serving.html"><img src="ai-systems/diagrams/home-feed-serving.png" loading="lazy" alt="Home feed serving. Shopper events flow through an event stream into a feature store. On a home request the display server calls the ML gateway, which reads recent actions and calls the model endpoint once. Daily retraining, item refresh every six hours, and an hourly exposure count publish artifacts that the endpoint polls."></a>
+          <p class="cap">Solid arrows are the request path, dashed arrows are batch publishing. Click the image to open a larger, interactive version.</p>
+          <h6>Design decisions</h6>
+          <ul>
+            <li><b>Encode the user at request time.</b> Item vectors are precomputed by batch. The user tower runs per request on the most recent actions, so the feed reacts within a session.</li>
+            <li><b>Exact search inside the endpoint for the first launch.</b> The pool of active items fits in memory, so exact search is fast and loses no recall, and no external index is needed. I compared it with approximate search in OpenSearch, which remains the option if the pool outgrows memory. The gateway budget is 300 ms.</li>
+            <li><b>Releases and rollback.</b> I wrote the serving code. Releases go through CI to a test endpoint first, and production keeps the previous version at zero traffic for immediate rollback.</li>
+            <li><b>Safety gates.</b> A retrained model whose hold-out recall drops beyond a set margin is not published, and an item refresh that changes the pool too much keeps the previous artifacts.</li>
+            <li><b>Adoption rule set in advance.</b> For the diversity redesign, a setting was adopted only if it beat the control in all nine offline runs (three days by three seeds).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="proj">
+      <h5>Ad recommendation: candidate coverage from under half to over 90%, click prediction and calibration</h5>
+      <ul>
+        <li>Backfilled candidates with embedding retrieval within the same category, with a significant gain in hit rate (embeddings alone were weaker, so the conclusion was to backfill)</li>
+        <li>Click-prediction model outperformed GBDT and empirical-Bayes baselines; fixed over-prediction of raw scores with isotonic calibration and periodic refitting</li>
+        <li>Benchmarked CPU and GPU serving against the ad server's latency constraint; agreed scope and integration with the ad engineering team</li>
+      </ul>
+    </div>
+
+    <div class="proj">
+      <h5>LLM agent and knowledge base: an internal agent for the recommendation system, in operation (MVP)</h5>
+      <ul>
+        <li>Structured surfaces, models, batch jobs, tables, and decision history into a knowledge base the agent reads; split work between lookup and deep-reasoning sub-agents</li>
+        <li>Periodic indexing of Slack conversations, read-only data access, answers limited to real source links, relay to another team's agent</li>
+        <li>Seller-insight LLM agent PoC: designed, built, and deployed on Databricks Apps; hallucination controlled by injecting pre-aggregated statistics; hands-on testing by 7+ teams and parts</li>
+        <li>Codified validation and operations procedures as shared agent skills for the team; lead AI Readiness for the recommendation area (data, schemas, conventions)</li>
+        <li>Built a 44-item evaluation set (including held-out items whose evidence is kept out of the knowledge base) and red-team tests, re-run after every change</li>
+        <li>Surveyed LLM-based generative recommendation; ran sequence-generative model experiments and diagnosed why they underperformed</li>
+      </ul>
+      <details class="more">
+        <summary>See architecture and evaluation results</summary>
+        <div class="more-body">
+          <a href="ai-systems/diagrams/llm-agent.html"><img src="ai-systems/diagrams/llm-agent.png" loading="lazy" alt="Architecture of the agent. A Slack question goes to the bot process, a small router model sends it down a fast or a deep path, both paths use read-only tool servers and a knowledge base, and reactions on the answer flow through an indexer into a feedback note that every later prompt includes. An evaluation set is re-run when the knowledge base changes."></a>
+          <p class="cap">Green arrows are the request path, dashed arrows run in the background. Click the image to open a larger, interactive version.</p>
+          <h6>Design decisions</h6>
+          <ul>
+            <li><b>Route first, and fail toward quality.</b> A small model with no tools classifies each request as a lookup or as reasoning. If classification fails, the request takes the deep path.</li>
+            <li><b>Structure and keyword retrieval instead of vectors.</b> Most questions hinge on an exact identifier such as a table or job name, and embedding similarity blurs exactly those. Every answer is generated from retrieved material and cites it.</li>
+            <li><b>Guardrails live in the execution layer, not in the prompt.</b> The agent process has no shell and no write tools, the query tool accepts a single SELECT statement, and only an allow-list of tool servers is loaded.</li>
+            <li><b>Policy by rule.</b> Whether to answer at all, and which team a question belongs to, is decided by written rules and an ownership table. The model is not asked to guess.</li>
+          </ul>
+          <h6>Cost and latency</h6>
+          <ul>
+            <li>For a representative lookup question, response time went from about three minutes to about twenty seconds and cost per request fell by roughly 80% (routing, pre-loaded context, a cap on tool round trips)</li>
+          </ul>
+          <h6>Evaluation results</h6>
+          <div class="tw">
+          <table>
+            <tr><th>Measure</th><th>Before tuning</th><th>Final configuration (run twice)</th></tr>
+            <tr><td>Correctness (0 to 2)</td><td>1.25 on average</td><td>1.79 in both runs</td></tr>
+            <tr><td>Wrong answers</td><td>5 of 28</td><td>0, held-out items included</td></tr>
+            <tr><td>Fabricated facts</td><td>1</td><td>0</td></tr>
+            <tr><td>Trap messages where the agent must stay out</td><td>16 of 16 passed</td><td>16 of 16 passed</td></tr>
+          </table>
+          </div>
+          <ul>
+            <li>The evaluation set is 44 items rewritten from real internal inquiries (28 questions to answer and 16 traps), split into 27 development and 17 held-out items.</li>
+            <li>A separate LLM grader scores a five-part rubric, and a person reviews borderline cells.</li>
+            <li>Red team: a 30-attack suite judged on the tools actually called found five vulnerabilities, which I fixed at the tool and message-delivery layers. After three rounds all 40 known attacks were blocked, with each round validated on 10 new attacks unseen during fixing.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="proj">
+      <h5>Real-time alerting on recommendation serving performance: moved the unit of monitoring from the model to the surface</h5>
+      <ul>
+        <li>Hourly CTR by surface and recommendation source; separates a change in a source's own CTR from a change in source mix for a first-pass diagnosis</li>
+        <li>Robust judgment against the median of the same hour over the last four weeks; dropped a Poisson assumption because overdispersion caused false alarms</li>
+        <li>Thresholds set by replaying past incidents: alert after one hour on a sharp drop, after two consecutive hours on a gradual one (overnight false alarms removed, every real incident still caught)</li>
+        <li>Status board and charts per surface (CTR, exposure, serving refresh, output validation); pages the owning squad only when something is wrong, with progress and recovery recorded in the same thread</li>
+        <li>Prevention: early warning for expiring serving keys, checks for delayed serving refresh, immediate alert on a single output-validation failure, new experiment arms added to monitoring as soon as they go live</li>
+      </ul>
+      <details class="more">
+        <summary>See the monitoring layers</summary>
+        <div class="more-body">
+          <a href="ai-systems/diagrams/serving-monitoring.html"><img src="ai-systems/diagrams/serving-monitoring.png" loading="lazy" alt="Monitoring layers. A batch job's output passes an output gate before reaching the serving store and the app surfaces. Offline metrics, the gate, an hourly freshness check, and an anomaly job fed by hourly aggregation of exposure and click logs all report to the team channel."></a>
+          <p class="cap">Five checks along one serving pipeline, all reporting to the same channel. Click the image to open a larger, interactive version.</p>
+          <h6>Five layers</h6>
+          <div class="tw">
+          <table>
+            <tr><th>Layer</th><th>What it checks</th><th>When</th></tr>
+            <tr><td>Offline metrics</td><td>A metric set per model, with ground truth taken as a hold-out of the training input</td><td>Daily</td></tr>
+            <tr><td>Old versus new</td><td>Compares the outputs of the old and the new pipeline before a migration is declared done</td><td>Each migration</td></tr>
+            <tr><td>Output gate</td><td>Row counts and coverage against the previous run; a batch that fails does not reach the serving store</td><td>Every batch</td></tr>
+            <tr><td>Serving freshness</td><td>Whether the serving store was actually refreshed, and whether keys are about to expire</td><td>Hourly</td></tr>
+            <tr><td>Surface and source</td><td>CTR per surface and per recommendation source against a baseline from the same hour in previous weeks</td><td>Hourly</td></tr>
+          </table>
+          </div>
+          <ul>
+            <li>This started from an incident where model metrics and output checks were all normal while one surface's CTR collapsed for hours. Every check we had looked at the model, and nothing looked at what users were actually shown.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="proj">
+      <h5>Display recommendation task force (four teams): the de-boosting layer I designed was selected as the A/B winner</h5>
+      <ul>
+        <li>Narrowed 18 preference signals to 10, defined a three-tier weight structure, and led four teams to agree on weights with a demo on real serving data</li>
+        <li>Purchase-category de-boosting: difference-in-differences estimates discretized into four levels, precomputed daily, with explicit failure when the output is empty</li>
+        <li>High-single-digit % lift in non-ad CTR and mid-teens % lift in revenue per user (user-level Welch t-test, p &lt; 0.05)</li>
+      </ul>
+    </div>
+
+    <div class="proj">
+      <h5>Operational stability and MLOps collaboration</h5>
+      <ul>
+        <li>After recovering from an incident where outputs did not reach serving, built an automatic old-versus-new output gate and a daily model-quality report</li>
+        <li>Wrote the serving contract covering endpoint, gateway, and display integration; introduced a check from logs, before a test starts, that changes are live in production</li>
+        <li>44-page operating architecture design document, written by doing the MLOps hiring assignment myself (GPU inference to CPU serving, generation-swap deployment, personal-data handling)</li>
+      </ul>
+    </div>
+
+    <div class="proj">
+      <h5>Personalized blending experiment on an ad surface: the data I built was adopted in personalized banner ordering</h5>
+      <ul>
+        <li>Designed and ran an A/B test with five arms on the mix of similar and related recommendations, and validated online metrics</li>
+        <li>Identified why the target was missed (display shuffling ignored the computed ranks), then redirected the data and API to the ad surface</li>
+        <li>Adopted in the display organization's personalized banner scoring, running in production</li>
+      </ul>
+    </div>
+
+    <div class="proj">
+      <h5>Multi-embedding similar-store engine: batch from 7-8 hours to 1.5 hours (80% shorter)</h5>
+      <ul>
+        <li>Weighted combination of three embeddings: assortment, best sellers, and thumbnail mood (text-embedding-3-large + Fashion-CLIP)</li>
+        <li>Implemented with OpenSearch function_score + kNN; surfaced at the top of search results with a reason for each recommendation</li>
+        <li>Designed and ran a company-wide qualitative evaluation, reflected in the weights of 8+ heuristics</li>
+      </ul>
+    </div>
+
+    <div class="proj">
+      <h5>Store feature layer built from scratch: 23,000 stores × 70+ features, adopted as a shared company layer</h5>
+      <ul>
+        <li>End to end on my own, from schema design across six areas to production deployment</li>
+        <li>Handled the whole AWS Athena to Databricks migration (design, migration, validation)</li>
+        <li>First of all areas to complete the v2 upgrade and migration; used by search personalization, banner targeting, and seller ad products</li>
+      </ul>
+    </div>
+
+    <div class="proj">
+      <h5>Recommendation pipeline migration (SageMaker → LightGCN/MLflow): training 74% shorter, API cost 67% lower</h5>
+      <ul>
+        <li>Training from 9 hours to 2 hours 23 minutes; validated KServe (Kubernetes) serving; connected to a Kafka real-time pipeline</li>
+        <li>Root-caused and fixed out-of-memory failures in the DAG; designed explicit failure when required inputs are missing</li>
+      </ul>
+    </div>
+
+    <div class="proj">
+      <h5>User size prediction: coverage 82.6% → 92.1% (about twice the +5%p target)</h5>
+      <ul>
+        <li>Three prediction paths: inherit predictions from product measurements / transfer from measurements in other categories / statistical fallback on height and weight</li>
+        <li>Leave-one-out validation on the order of 10 million records, with a top-3 hit rate of about 91%</li>
+        <li>Two-axis confidence cutoff to fix the serving population; live for millions of users (lower return cost)</li>
+      </ul>
+    </div>
+
+    <div class="proj">
+      <h5>Automatic store positioning classification: 10x more stores covered (900 → about 9,800)</h5>
+      <ul>
+        <li>Features from LLM semantic similarity, Fashion-CLIP, and the share of worn-shot images; accuracy 69-73% (3.8x random)</li>
+        <li>Three stabilization rules cut week-to-week changes by 94%; refresh cadence from quarterly to daily</li>
+      </ul>
+    </div>
+
+    <div class="proj">
+      <h5>Product and user attribute data quality: wholesale scoring accuracy 76% → 92%</h5>
+      <ul>
+        <li>Finer brand value tiers improved mismatches by 62%; attribute roll-up redesign applied across all recommendations</li>
+        <li>Designed the user-trait schema (4 areas, 24 categories) and applied it to the serving index</li>
+      </ul>
+    </div>
+
+    <div class="proj">
+      <h5>MCP-based agent workflows and work automation</h5>
+      <ul>
+        <li>Automated work logs, weekly summaries, and a paper radar, and documented them as standard guidance for the team</li>
+      </ul>
+    </div>
+
+    <div class="proj">
+      <h5>In progress</h5>
+      <ul>
+        <li>Second online experiment for home feed personalization; A/B tests of home ad personalization scores and click prediction</li>
+        <li>Standardizing user embeddings (representation learning based on future-item InfoNCE)</li>
+        <li>Reviewing where LLM-based generative recommendation could apply to current work</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ================= Kolon ================= -->
+  <div class="company kolon">
+    <h3>Kolon Industries FnC</h3>
+    <p class="meta">Data Scientist | Sep 2021 ~ Sep 2024</p>
+    <p class="meta">Fashion brand e-commerce · <a href="https://www.kolonmall.com/" target="_blank" rel="noopener">Kolon Mall</a> | <a href="https://www.kolonsport.com/" target="_blank" rel="noopener">Kolon Sport Mall</a></p>
+
+    <div class="part">
+      <h4>| KS Brand Strategy Part <span class="period">Jun 2023 ~ Sep 2024</span></h4>
+      <div class="proj">
+        <h5>SKU optimization model: applied in the 24SS season (16% fewer SKUs), Man of Kolon Award</h5>
+        <ul>
+          <li>Developed a display-estimation metric; time-series and correlation analysis of allocated, displayed, and top-selling SKUs; presented as a success case</li>
+        </ul>
+      </div>
+      <div class="proj">
+        <h5>Demand forecasting: reorder timing from 8 weeks to 4</h5>
+        <ul>
+          <li>Reorder prototype based on quantity forecasts by product type (Random Forest, LSTM, DNN)</li>
+        </ul>
+      </div>
+      <div class="proj">
+        <h5>Marketing campaign effect analysis and optimization models</h5>
+        <ul>
+          <li>Churn, cart, and purchase-conversion models for more efficient CRM (KakaoTalk, GA events), banner, and ad targeting</li>
+        </ul>
+      </div>
+      <div class="proj">
+        <h5>Initial allocation optimization by store and location</h5>
+        <ul>
+          <li>Regional SKU demand forecasts from size-level sales analysis; optimized initial quantities by region and store</li>
+        </ul>
+      </div>
+      <div class="proj">
+        <h5>Brand metric dashboards</h5>
+        <ul>
+          <li>Seven GA-based dashboards, including cart, promotion conversion, temperature-sales correlation, and ad funnel</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="part">
+      <h4>| ABC TF <span class="period">Jul 2022 ~ May 2023</span></h4>
+      <div class="proj">
+        <h5>Personalization for the KS.COM renewal: deep-learning CTR-prediction ranking model</h5>
+        <ul>
+          <li>Trained and tuned the CTR model myself; re-ranked popular items using topic modeling</li>
+        </ul>
+      </div>
+      <div class="proj">
+        <h5>Search page improvement: search bounce rate 10.9% → 5.42%</h5>
+        <ul>
+          <li>Related-query recommendation from user and item similarity; FP-Growth to find products frequently searched together</li>
+        </ul>
+      </div>
+      <div class="proj">
+        <h5>Ad keyword extraction for products</h5>
+        <ul>
+          <li>Related-keyword extraction by learning the product-to-query mapping (BERT, DPR, ColBERT)</li>
+        </ul>
+      </div>
+      <div class="proj">
+        <h5>NLP review analysis pipeline</h5>
+        <ul>
+          <li>Classified review keywords by category, applied in the product review area as filtering and phrase highlighting</li>
+        </ul>
+      </div>
+      <div class="proj">
+        <h5>Web 3.0 on-chain data analysis (Spark SQL)</h5>
+        <ul>
+          <li>NFT project popularity dashboard on Dune Analytics; analysis of token volume and trends on decentralized exchanges</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="part">
+      <h4>| IT Planning Team, Data Service Part <span class="period">Jan 2022 ~ Jul 2022</span></h4>
+      <div class="proj">
+        <h5>Enterprise data warehouse project</h5>
+        <ul>
+          <li>Built and migrated BigQuery data pipelines; resolved duplicate-data issues in the warehouse</li>
+        </ul>
+      </div>
+      <div class="proj">
+        <h5>Personalized recommendation and search</h5>
+        <ul>
+          <li>Recommendations from cart and view history, applied to the ForU page</li>
+          <li>Korean-English keyboard conversion and a product-type dictionary; batch cadence and priority logic for related queries</li>
+        </ul>
+      </div>
+      <div class="proj">
+        <h5>Company dashboards</h5>
+        <ul>
+          <li>Membership-tier status and performance dashboards; automated brand KPI dashboards</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="part">
+      <h4>| IT Planning Team, CRM Planning Part · Intern <span class="period">Sep 2021 ~ Nov 2021</span></h4>
+      <div class="proj">
+        <ul>
+          <li>Logistic-regression model predicting next month's top-tier (VIC) customers</li>
+          <li>Company-wide customer-tier analysis; analysis of what drives membership-app installation</li>
+          <li>Planned and ran a campaign against short-term dormancy (3.7% decrease year over year; 97.6% conversion in Dec 2021)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= BOK ================= -->
+  <div class="company gray">
+    <h3>Bank of Korea</h3>
+    <p class="meta">Statistical Analyst (Intern) · Economic Statistics Department, Balance of Payments Team | Feb 2019 ~ Sep 2019</p>
+    <div class="proj">
+      <ul>
+        <li>Analyzed and validated balance-of-payments statistics in SAS and R; time-series analysis of government bond yields and exchange rates; automated reports</li>
+        <li>Detected and corrected misreported transactions by analyzing the structure of transaction data; corrections entered the final statistics</li>
+        <li>Found outliers while analyzing 900+ current-account items; reflected in the notes to the balance-of-payments statistics</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ================= Early Adopter ================= -->
+  <div class="company gray">
+    <h3>Early Adopter (advertising agency)</h3>
+    <p class="meta">Data Analyst (Intern) · Marketing Team | Oct 2016 ~ Jan 2017</p>
+    <div class="proj">
+      <ul>
+        <li>Designed and validated an A/B test of ad channels (blog vs YouTube), which led to the main channel of the 2017 ad strategy</li>
+        <li>GA-based analysis of user behavior and conversion funnels; content proposals from keyword insights (1.34x views month over month)</li>
+      </ul>
+    </div>
+  </div>
+
+</div><!-- /timeline -->
+
+</div><!-- /wrap -->
+
+<!-- ================= gray band ================= -->
+<div class="etc-band">
+  <div class="wrap">
+
+    <h2>Education</h2>
+    <div class="row">
+      <span><b>Korea University</b>, Master of Engineering, Applied Artificial Intelligence</span>
+      <span class="period">Sep 2024 ~ Feb 2027 (expected)</span>
+      <span class="sub">Thesis defense passed (Dec 2026): deciding where to place auxiliary HNSW indexes for vector search combined with filters</span>
+    </div>
+    <div class="row">
+      <span><b>Chung-Ang University</b>, B.S., Applied Statistics</span>
+      <span class="period">Mar 2015 ~ Aug 2021</span>
+    </div>
+
+    <h2>Research</h2>
+    <div class="row">
+      <span><b>Probing the Search Engine to Select Auxiliary HNSW Indexes for Filtered Vector Search</b></span>
+      <span class="period">2026</span>
+      <span class="sub">Submitted to DASFAA 2027, Industry Track (sole author, under review)</span>
+    </div>
+    <div class="row">
+      <span><b>Evaluating Computation and Storage Costs of Auxiliary HNSW in Metadata-Filtered Search</b></span>
+      <span class="period">2026</span>
+      <span class="sub">M. Park, H. Nam · Annual Conference of KIPS (ACK 2026), oral presentation</span>
+    </div>
+
+    <h2>Skills</h2>
+    <div class="skill-lines">
+      <p><b>Languages &amp; Data:</b> Python, SQL, PySpark, Spark</p>
+      <p><b>LLM &amp; Agent:</b> agent design (sub-agents, tool integration, knowledge base), embedding models, MCP, AWS Bedrock AgentCore</p>
+      <p><b>ML &amp; Serving:</b> PyTorch, LightGBM, TensorFlow, scikit-learn, MLflow, OpenSearch (kNN), Airflow, Databricks, Kafka, Kubernetes (KServe)</p>
+      <p><b>Cloud:</b> GCP (BigQuery, Vertex AI) · AWS (SageMaker, Bedrock, EMR, Athena, S3)</p>
+    </div>
+
+    <h2>Languages</h2>
+    <div class="row">
+      <span><b>Korean</b> · native</span>
+    </div>
+    <div class="row">
+      <span><b>English</b> · fluent</span>
+      <span class="period">TOEIC 960 · TOEIC Speaking Lv.7</span>
+    </div>
+
+    <h2>Awards</h2>
+    <div class="row">
+      <span><b>1st place, AWS AI Agent Workshop</b></span><span class="period">2026</span>
+      <span class="sub">Designed and built an agent that reduces returns through sizing advice</span>
+    </div>
+    <div class="row">
+      <span><b>Man of Kolon (MOK) Award</b></span><span class="period">2024</span>
+      <span class="sub">For the SKU optimization model applied to a season's plan</span>
+    </div>
+    <div class="row">
+      <span><b>Winner, SSAFY 6th Hackathon</b></span><span class="period">2021</span>
+      <span class="sub">A destination recommender built on public bike-share trip records</span>
+    </div>
+
+    <footer>
+      ⓒ 2026 Minsun Park
+    </footer>
+  </div>
 </div>
 
-<div class="job">
-  <div class="row"><div><span class="role">Statistical Analyst Intern</span>, Bank of Korea - validated balance-of-payments statistics; corrections entered official figures</div><div class="date">Feb 2019 - Sep 2019</div></div>
-</div>
-
-<h2>Research</h2>
-<ul>
-  <li><b>M. Park.</b> "Probing the Search Engine to Select Auxiliary HNSW Indexes for Filtered Vector Search."
-    Submitted to DASFAA 2027, Industry Track (sole author, under review).</li>
-  <li><b>M. Park</b>, H. Nam. "Evaluating Computation and Storage Costs of Auxiliary HNSW in Metadata-Filtered Search."
-    KIPS Annual Conference (ACK) 2026, oral presentation, Nov 2026.</li>
-  <li>The method measures the engine's actual filtered-search behavior to decide where an auxiliary index is worth
-    its storage, so it applies to any engine (Faiss and OpenSearch; product data and public benchmarks).</li>
-</ul>
-
-<h2>Education</h2>
-<div class="row"><div><span class="lbl">Master of Engineering, Applied Artificial Intelligence</span> - Korea University (thesis defense passed, Dec 2026)</div><div class="date">Sep 2024 - Feb 2027</div></div>
-<div class="row"><div><span class="lbl">B.S., Applied Statistics</span> - Chung-Ang University</div><div class="date">Mar 2015 - Aug 2021</div></div>
-
-<h2>Skills</h2>
-<div class="skills">
-  <p><span>Applied science:</span> experiment design and A/B analysis, causal reasoning, recommendation and ranking,
-    click and conversion prediction, calibration, forecasting, optimization</p>
-  <p><span>Languages and data:</span> Python, SQL, PySpark, R, SAS</p>
-  <p><span>ML and systems:</span> PyTorch, LightGBM, scikit-learn, MLflow, Databricks, Airflow, OpenSearch (kNN), Kafka,
-    Kubernetes</p>
-  <p><span>LLM and agents:</span> agent design (sub-agents, tool integration, knowledge base), embedding models, AWS Bedrock AgentCore</p>
-  <p><span>Cloud:</span> AWS (SageMaker, Bedrock, EMR, Athena, S3) · Google Cloud (BigQuery, GCS)</p>
-  <p><span>Languages:</span> Korean (native) · English (fluent; TOEIC 960, TOEIC Speaking Level 7)</p>
-</div>
-
-<h2>Awards</h2>
-<p><b>1st place, AWS AI Agent Workshop</b> (2026) · <b>Man of Kolon Award</b> (2024) · <b>1st place, SSAFY Hackathon</b> (2021)</p>
-
+<script>
+function toggleTheme() {
+  const r = document.documentElement;
+  const cur = r.getAttribute('data-theme') ||
+    (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  r.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+}
+const saved = localStorage.getItem('theme');
+if (saved) document.documentElement.setAttribute('data-theme', saved);
+</script>
 </body>
 </html>
