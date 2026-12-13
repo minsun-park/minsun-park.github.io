@@ -170,9 +170,11 @@
     <p>My work connects data definition and exploratory analysis, model development, architecture that accounts for
     index structure and real-time serving, online experiments, and operations. At Kakao Style I lead the
     recommendation and personalization part. I redesigned home feed personalization with a two-tower model and
-    multiple embeddings and tested it in two online experiments, and I raised ad-candidate coverage from under half to
-    over 90%. In a four-team task force on display recommendation, the de-boosting layer I designed was selected as
-    the winner.</p>
+    multiple embeddings, bringing real-time behavior into the home feed for the first time at the company, and the
+    second online experiment, still running, shows +10% home CTR and +29% revenue per
+    user (statistically significant). In home ads, a personalized score I designed raised ad CTR by about 30%. In a
+    four-team task force on display recommendation, the arm with the de-boosting layer I designed was selected as the
+    winner.</p>
   </div>
   <div class="para">
     <p class="lead">I work on how to represent a user, and on how to let AI use that knowledge.</p>
@@ -206,9 +208,10 @@
     <p class="meta">Fashion commerce platform · <a href="https://zigzag.kr/" target="_blank" rel="noopener">Zigzag</a> | <a href="https://posty.kr/" target="_blank" rel="noopener">Posty</a></p>
 
     <div class="proj">
-      <h5>Home feed personalization redesign: two-tower and multiple embeddings, +10% home CTR and +29% revenue per user in the second A/B test (statistically significant)</h5>
+      <h5>Real-time home feed personalization (a first at the company): two-tower and multiple embeddings, +10% home CTR and +29% revenue per user in the second A/B test (statistically significant)</h5>
       <ul>
         <li>Diagnosed that most of the incumbent model's offline advantage came from clicks on its own exposure slots, and redefined the evaluation around the two segments the incumbent could not serve</li>
+        <li>The first time the company's home feed reflected a shopper's actions in real time: designed and built the serving so that a click, save, or add-to-cart just made shapes the next home request</li>
         <li>Designed a request-time user tower, an item tower on content plus graph embeddings, multi-interest user vectors, and a penalty for hub items</li>
         <li>Defined in-endpoint exact-search serving (compared with OpenSearch kNN) and sized the gateway latency budget and concurrency</li>
         <li>+18% CTR in the personalized area in the first A/B test; took the diversity requirement as a hard constraint and redesigned with multi-source candidates, learned re-ranking, and a novelty bonus</li>
@@ -229,13 +232,13 @@
           </ul>
           <h6>③ Choices</h6>
           <ul>
-            <li><b>Encode the user at request time.</b> Item vectors are precomputed by batch. The user tower runs per request on the most recent actions, so the feed reacts within a session.</li>
+            <li><b>Encode the user at request time.</b> Item vectors are precomputed by batch. The user tower runs per request on the most recent actions, so the feed reacts within a session. This model is the first at the company to bring real-time behavior into the home feed.</li>
             <li><b>Exact search inside the endpoint for the first launch.</b> The pool of active items fits in memory, so no external index is needed. Approximate search in OpenSearch was compared and remains the option if the pool outgrows memory.</li>
             <li><b>Rejected alternative.</b> Fixing item representations to image embeddings and training only the user side fell far short of the incumbent, so I dropped it.</li>
           </ul>
           <h6>④ Validation</h6>
           <ul>
-            <li><b>First A/B test (3 days, 10% of traffic).</b> +18% CTR in the personalized area and +58% home-attributed revenue, but fewer distinct items were shown.</li>
+            <li><b>First A/B test (3 days, 10% of traffic).</b> +18% CTR in the personalized area, +52% home-attributed orders, and +58% home-attributed revenue, but fewer distinct items were shown.</li>
             <li><b>Redesign.</b> I took diversity as a hard constraint and redesigned with multi-source candidates, learned re-ranking, and a novelty bonus. A setting was adopted only if it beat the control in all nine offline runs (three days by three seeds).</li>
             <li><b>Second A/B test (in progress, nine-day daily average).</b> +10% home CTR and +29% home revenue per user, both statistically significant (user-level Welch t-test). In the top five feed slots, +30% CTR and +44% revenue per user (significant).</li>
             <li><b>Still open.</b> The number of distinct items shown is still below the control. One re-ranking model that looked good offline lowered conversion in production, and I rolled it back within a day.</li>
@@ -244,6 +247,7 @@
           <ul>
             <li>I wrote the serving code. Releases go through CI to a test endpoint first, and production keeps the previous version at zero traffic for immediate rollback.</li>
             <li>A retrained model whose hold-out recall drops beyond a set margin is not published, and an item refresh that changes the pool too much keeps the previous artifacts. The gateway budget is 300 ms.</li>
+            <li>Before the move to full traffic I wrote the cost-benefit case: the added serving cost is recovered once home revenue rises by 0.08%.</li>
           </ul>
         </div>
       </details>
@@ -388,7 +392,7 @@
           <h6>④ Validation</h6>
           <ul>
             <li>Thresholds were set by replaying past incidents: alert after one hour on a sharp drop, after two consecutive hours on a gradual one.</li>
-            <li>Overnight false alarms were removed, and every real incident was still caught.</li>
+            <li>Overnight false alarms were removed, and every real incident was still caught. Replayed on the incident that started this work, the rule fires at its first evaluation.</li>
           </ul>
           <h6>⑤ Operations</h6>
           <ul>
@@ -435,6 +439,22 @@
           </ul>
         </div>
       </details>
+    </div>
+
+    <div class="proj">
+      <h5>Candidate expansion for the incumbent recommender (100 → 300 per user): +2.1% home CTR and +2.7% ad CTR (statistically significant)</h5>
+      <ul>
+        <li>Analyzed the effect of candidate count per surface and proposed the expansion; shipped 300 candidates per user and the higher gateway limit to production</li>
+        <li>In the A/B test clicks rose with no loss in revenue, and the change was adopted as the production policy</li>
+      </ul>
+    </div>
+
+    <div class="proj">
+      <h5>Part lead, Recommendation &amp; Personalization (Oct 2026 ~)</h5>
+      <ul>
+        <li>Set the milestones and the split of roles for home ad personalization with the ad organization, the product team, and MLOps, and coordinated the schedule of three phased tests</li>
+        <li>Assign the part's work, document handovers, and close incidents myself: the incident report and the prevention measures through to completion</li>
+      </ul>
     </div>
 
     <div class="proj">
