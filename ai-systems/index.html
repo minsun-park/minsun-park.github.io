@@ -413,7 +413,9 @@ raises my sales" or "the data is hard to use". The problem was perceived value, 
 
 <h3 id="agent2">A third agent, on the Strands Agents SDK and Amazon Bedrock AgentCore</h3>
 <p>
-At an AWS agent workshop I built a sizing-advice agent for returns and took first place. The agent loop used the
+I took first place in an AWS-hosted agent competition, held at an Amazon Bedrock AgentCore workshop for retail and
+e-commerce companies, with the top score (91/100) and the fastest submission. I built a returns-prevention sizing
+agent that wraps the size-recommendation logic I had built at work as a custom tool. The agent loop used the
 Strands Agents SDK, and it was deployed on AgentCore: Runtime for hosting, Gateway to expose functions as tools,
 Memory for a retrieve, inject, run, store cycle, and Observability for traces. Two design choices carried over to the
 system above. A refund above a set amount is escalated by a rule in the tool layer, never by the model's judgment.
@@ -518,7 +520,8 @@ never been tuned on, and set the bar by replaying real cases.
 
 <!-- ───────────────────────────── 4 ───────────────────────────── -->
 <h2 id="retrieval">4. Embeddings and retrieval in production: a personalized home feed</h2>
-<p class="meta">Two online tests, the second in December 2026. I led the modeling and the serving design.</p>
+<p class="meta">Two online tests, the second in December 2026. I led the modeling and the serving design. This was
+the first time real-time behavior was brought into the home feed at the company.</p>
 
 <div class="figure">
   <a href="diagrams/home-feed-serving.html"><img src="diagrams/home-feed-serving.png" alt="Home feed serving. Shopper events flow through an event stream into a feature store. On a home request the display server calls the ML gateway, which reads recent actions and calls the model endpoint once. Daily retraining, item refresh every six hours, and an hourly exposure count publish artifacts that the endpoint polls."></a>
@@ -572,7 +575,9 @@ seller advertising, and the seller-insight agent in section 1 all consume it.
     the amount of diversity, not from the formula.</li>
   <li><b>Click prediction and calibration for ads.</b> I trained a click-prediction model that outperformed
     gradient-boosted and empirical-Bayes baselines, found that its raw scores over-predicted, and added isotonic
-    calibration. A calibration fitted the day before had already drifted, so it is refitted on a schedule.</li>
+    calibration. A calibration fitted the day before had already drifted, so it is refitted on a schedule. In its first
+    online test (in progress, December 2026) the personalized ad score shows about +30% ad click-through rate versus
+    the control, statistically significant; conversion and ad-spend effects are under evaluation before rollout.</li>
   <li><b>Fine-tuning pretrained encoders.</b> Earlier, I fine-tuned pretrained BERT into dense retrievers (DPR, ColBERT) that match products to search queries.</li>
 </ul>
 
@@ -583,10 +588,12 @@ its own exposure slots, and a quarter of users received no candidates from it at
 the users the incumbent could not serve, and that changed which model we took to an online test.
 </p>
 <p>
-The first test delivered a double-digit lift in click-through rate but showed fewer distinct items. The product owner
-treated diversity as a requirement, so I took it as a hard constraint and redesigned the system: candidates from
-several sources, a learned re-ranker, and a bonus for relevant items that have barely been shown that day. In offline
-replay, diversity now exceeds the control while accuracy holds.
+The first test (three days, 10% of traffic) lifted click-through rate in the personalized area by 18% but showed
+fewer distinct items. The product owner treated diversity as a requirement, so I took it as a hard constraint and
+redesigned the system: candidates from several sources, a learned re-ranker, and a bonus for relevant items that have
+barely been shown that day. The second test (in progress, December 2026; nine-day daily average) shows +10% home
+click-through rate and +29% home revenue per user, both statistically significant. The number of distinct items shown
+is still below the control, and narrowing that gap is the current work.
 </p>
 
 <!-- ───────────────────────────── 5 ───────────────────────────── -->
@@ -594,7 +601,8 @@ replay, diversity now exceeds the control while accuracy holds.
 <ul>
   <li><b>Agree on evidence before arguing about conclusions.</b> In a four-team task force on home feed re-ranking, the
     teams disagreed on weights. I built a live demo on production data so everyone could change a weight and see the
-    same feed. The arm I designed and built was selected as the winner.</li>
+    same feed. I was the technical lead for the shared user-trait layer, and the arm I designed and built was selected
+    as the winner: +9.7% organic click-through rate and +14.2% revenue per user, both statistically significant.</li>
   <li><b>Write the interface down.</b> For the home feed launch I wrote the serving contract agreed with the platform
     and backend teams (endpoint, gateway, display integration), and introduced a check, from production logs, that
     every dependency is live before a test starts.</li>

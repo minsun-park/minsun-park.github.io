@@ -177,6 +177,15 @@
     winner.</p>
   </div>
   <div class="para">
+    <p class="lead">I build for other teams, and I stay until it runs in their production.</p>
+    <p>For home ads I designed the serving architecture with the advertising engineering team: vectors are scored
+    inside their ad server within its 100 ms budget, and they implemented it from the integration guide I wrote. I
+    proposed, built, and demoed a seller-insight agent to business teams I had never worked with, and one of them took
+    it forward to build into a real service. When four teams could not agree on a design, a live demo I built on real
+    serving data settled it. In an AWS-hosted agent competition I took first place with an agent that wraps the
+    size-recommendation logic I had built at work.</p>
+  </div>
+  <div class="para">
     <p class="lead">I work on how to represent a user, and on how to let AI use that knowledge.</p>
     <p>I have designed user vectors that reflect actions at request time, multi-interest vectors, and embedding-based
     retrieval. The same interest led to LLM agents: I structured how the recommendation system's surfaces, models,
@@ -258,8 +267,8 @@
       <ul>
         <li>Backfilled candidates with embedding retrieval within the same category, with a significant gain in hit rate (embeddings alone were weaker, so the conclusion was to backfill)</li>
         <li>Click-prediction model outperformed GBDT and empirical-Bayes baselines; fixed over-prediction of raw scores with isotonic calibration and periodic refitting</li>
-        <li>Benchmarked CPU and GPU serving against the ad server's latency constraint; agreed scope and integration with the ad engineering team</li>
-        <li>Personalized home ad score: user and ad item vectors are sent to the ad server and scored at request time; first A/B test in progress</li>
+        <li>Designed the serving architecture with the ad engineering team: user and ad item vectors are sent to their ad server and scored at request time within its 100 ms budget, after a per-user top list proved to cover only 10 to 30% of the ads shown</li>
+        <li>Wrote the integration guide the ad engineering team implemented from; benchmarked CPU and GPU serving for click prediction against the same budget; first home ad A/B test in progress</li>
       </ul>
       <details class="more">
         <summary>See details: problem, data, choices, validation, operations</summary>
@@ -278,7 +287,7 @@
           <h6>③ Choices</h6>
           <ul>
             <li><b>Send vectors, not a list.</b> A top list per user covered only 10 to 30% of the ads actually shown. I send user vectors and ad item vectors so the ad server computes the score itself.</li>
-            <li><b>Multiply the existing score.</b> Budget and billing logic stay in the ad server. Scope was agreed with the ad engineering team.</li>
+            <li><b>Multiply the existing score.</b> Budget and billing logic stay in the ad server. Scope was agreed with the ad engineering team, who implemented it from the integration guide I wrote.</li>
             <li><b>Serving chosen by measurement.</b> For click prediction I measured CPU and GPU serving against the ad server's 100 ms budget, then chose GPU.</li>
           </ul>
           <h6>④ Validation</h6>
@@ -297,11 +306,12 @@
     </div>
 
     <div class="proj">
-      <h5>LLM agent and knowledge base: an internal agent for the recommendation system, in operation (MVP)</h5>
+      <h5>LLM agents: an internal agent in operation (MVP), a seller-insight agent taken forward by another team, and 1st place in an AWS-hosted agent competition</h5>
       <ul>
         <li>Structured surfaces, models, batch jobs, tables, and decision history into a knowledge base the agent reads; split work between lookup and deep-reasoning sub-agents</li>
         <li>Periodic indexing of Slack conversations, read-only data access, answers limited to real source links, relay to another team's agent</li>
-        <li>Seller-insight LLM agent PoC: designed, built, and deployed on Databricks Apps; hallucination controlled by injecting pre-aggregated statistics; hands-on testing by 7+ teams and parts</li>
+        <li>Seller-insight LLM agent PoC: designed, built, and deployed on Databricks Apps; hallucination controlled by injecting pre-aggregated statistics; hands-on testing by 7+ teams and parts, after which the partner platform organization took it forward to build into a real service</li>
+        <li>Agent on AWS: 1st place (top score 91/100, fastest submission) in an AWS-hosted agent competition at an Amazon Bedrock AgentCore workshop, with a returns-prevention sizing agent on the Strands Agents SDK and AgentCore (Runtime, Gateway, Memory, Observability) that wraps the size-recommendation logic I built at work as a custom tool</li>
         <li>Codified validation and operations procedures as shared agent skills for the team; lead AI Readiness for the recommendation area (data, schemas, conventions)</li>
         <li>Built a 44-item evaluation set (including held-out items whose evidence is kept out of the knowledge base) and red-team tests, re-run after every change</li>
         <li>Surveyed LLM-based generative recommendation; ran sequence-generative model experiments and diagnosed why they underperformed</li>
@@ -406,6 +416,7 @@
     <div class="proj">
       <h5>Display recommendation task force (four teams): the de-boosting layer I designed was selected as the A/B winner</h5>
       <ul>
+        <li>Technical lead for the shared user-trait layer: decided how the display system consumes it and how thumbnail image embeddings come in</li>
         <li>Narrowed 18 preference signals to 10, defined a three-tier weight structure, and led four teams to agree on weights with a demo on real serving data</li>
         <li>Purchase-category de-boosting: difference-in-differences estimates discretized into four levels, precomputed daily, with explicit failure when the output is empty</li>
         <li>+9.7% non-ad CTR and +14.2% revenue per user (user-level Welch t-test, p &lt; 0.05)</li>
@@ -554,7 +565,7 @@
       <div class="proj">
         <h5>SKU optimization model: applied in the 24SS season (16% fewer SKUs), Man of Kolon Award</h5>
         <ul>
-          <li>Developed a display-estimation metric; time-series and correlation analysis of allocated, displayed, and top-selling SKUs; presented as a success case</li>
+          <li>Developed a display-estimation metric; time-series and correlation analysis of allocated, displayed, and top-selling SKUs; presented to the CEO and taken to company-wide adoption</li>
         </ul>
       </div>
       <div class="proj">
@@ -711,7 +722,7 @@
     <h2>Skills</h2>
     <div class="skill-lines">
       <p><b>Languages &amp; Data:</b> Python, SQL, PySpark, Spark</p>
-      <p><b>LLM &amp; Agent:</b> agent design (sub-agents, tool integration, knowledge base), embedding models, MCP, AWS Bedrock AgentCore</p>
+      <p><b>LLM &amp; Agent:</b> agent design (sub-agents, tool integration, knowledge base), evaluation sets and red-team tests, guardrails, MCP, Amazon Bedrock AgentCore, Strands Agents SDK, embedding models</p>
       <p><b>ML &amp; Serving:</b> PyTorch, LightGBM, TensorFlow, scikit-learn, MLflow, OpenSearch (kNN), Airflow, Databricks, Kafka, Kubernetes (KServe)</p>
       <p><b>Cloud:</b> GCP (BigQuery, Vertex AI) · AWS (SageMaker, Bedrock, EMR, Athena, S3)</p>
     </div>
